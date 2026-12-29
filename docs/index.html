@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuderBot – Twitch-Chat-Bot für Windows</title>
+<meta name="description" content="Kostenloser Twitch-Chat-Bot für Windows mit Oberfläche, Moderation, Emotes, Statistik, Spotify-Steuerung und Web-Dashboard.">
+<meta property="og:title" content="PuderBot – Twitch-Chat-Bot für Windows">
+<meta property="og:image" content="img/logo.webp">
+<link rel="icon" href="img/logo.webp">
+<style>
+:root{--bg:#090716;--card:#14102b;--row:#1d1839;--line:#2d2654;--text:#f1eefc;--muted:#a29bc9;--accent:#9b4dff;--cyan:#2ee6ff;--pink:#ff7ad9;--green:#3ddc97;--yellow:#ffc857;--red:#ff5c7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--cyan)}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 32px);margin:0 auto}
+#pixels{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--accent),var(--cyan))}
+nav{position:sticky;top:0;z-index:20;background:rgba(9,7,22,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+nav b{display:flex;align-items:center;gap:10px;font-size:19px;margin-right:auto}
+nav b img{width:34px;height:34px;border-radius:50%}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--cyan);transition:width .25s}
+nav a:hover,nav a.on{color:var(--text)}
+nav a:hover::after,nav a.on::after{width:100%}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:72px 0 56px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-1px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--cyan),var(--pink),var(--accent));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.lead{color:var(--muted);font-size:19px;margin:18px 0 28px;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--text);background:var(--row);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(155,77,255,.35)}
+.btn.main{background:linear-gradient(90deg,var(--accent),#6b3fd4);border-color:transparent}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px}
+.facts strong{display:block;font-size:30px;color:var(--cyan)}
+.facts small{color:var(--muted)}
+.mascot{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:1}
+.mascot img{width:100%;border-radius:50%;animation:float 6s ease-in-out infinite;box-shadow:0 0 60px rgba(155,77,255,.55)}
+.mascot i{position:absolute;inset:-22px;border-radius:50%;border:2px dashed rgba(46,230,255,.4);animation:spin 30s linear infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:64px 0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+h2+p{color:var(--muted);margin-bottom:34px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,var(--card),#100c24);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(155,77,255,.2),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card .icon{font-size:30px;line-height:1}
+.card h3{margin:12px 0 6px;font-size:18px}
+.card p{color:var(--muted);font-size:14.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+#chat{height:340px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;font-size:15px}
+#chat div{animation:in .4s both}
+#chat b{margin-right:8px}
+#chat .gone{color:var(--muted);text-decoration:line-through}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.bar{padding:12px 18px;border-bottom:1px solid var(--line);font-weight:600;display:flex;align-items:center;gap:10px}
+.live{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,92,122,0);opacity:.6}0%{box-shadow:0 0 0 0 rgba(255,92,122,.7)}}
+.cmds{padding:18px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.cmds button{font:600 14px Consolas,monospace;background:var(--row);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;transition:background .2s,transform .2s}
+.cmds button:hover{background:var(--accent);transform:scale(1.06)}
+.hint{color:var(--muted);font-size:14px;padding:0 18px 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--row);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent)}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);transform:perspective(1400px) rotateX(var(--tilt,0deg));background:var(--card)}
+.shot img{width:100%;height:auto;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:scale(1.02)}}
+.caption{color:var(--muted);margin-top:14px;text-align:center;min-height:1.6em}
+ul.check{list-style:none}
+ul.check li{padding-left:28px;position:relative;margin:9px 0}
+ul.check li::before{content:"✔";position:absolute;left:0;color:var(--green)}
+svg.flow{width:100%;height:auto;min-width:720px}
+.scroll{overflow-x:auto}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .core{stroke:var(--accent);stroke-width:2}
+svg text{fill:var(--text);font:600 15px "Segoe UI",system-ui,sans-serif;text-anchor:middle}
+svg text.sub{fill:var(--muted);font-weight:400;font-size:12px}
+svg .wire{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:6 9;animation:dash 1.1s linear infinite;opacity:.75}
+@keyframes dash{to{stroke-dashoffset:-30}}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 66px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:18px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--cyan))}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+.soon .card{border-style:dashed}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--pink));margin-bottom:12px}
+.stage{margin-top:26px;border:1px dashed var(--line);border-radius:18px;background:#0d0a1f;height:190px;display:grid;place-items:center;overflow:hidden;position:relative}
+.stage small{position:absolute;left:14px;top:10px;color:var(--muted)}
+.toast{text-align:center;font-weight:800;font-size:clamp(17px,3vw,24px);text-shadow:0 0 18px var(--accent);animation:toast .6s cubic-bezier(.2,1.4,.4,1) both}
+.toast span{display:block;font-size:46px;line-height:1.3}
+@keyframes toast{from{opacity:0;transform:translateY(50px) scale(.7)}}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.gallery figure{margin:0}
+.gallery .wide{grid-column:1/-1;width:min(800px,100%);justify-self:center}
+.gallery img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:transform .35s}
+.gallery a:hover img{transform:scale(1.03)}
+.gallery figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:10px}
+@media(max-width:860px){.gallery{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:13.5px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:860px){.hero,.demo{grid-template-columns:1fr}.hero{padding-top:36px}.mascot{order:-1;width:220px}nav a:not(.keep){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="pixels" aria-hidden="true"></canvas>
+
+<nav><div class="wrap">
+  <b><img src="img/logo.webp" alt="">PuderBot</b>
+  <a href="#funktionen">Funktionen</a><a href="#demo">Demo</a><a href="#einblick">Einblick</a>
+  <a href="#demnaechst">Demnächst</a><a href="#aufbau">Aufbau</a><a href="#start">Installation</a>
+  <a class="keep" href="https://github.com/derpuderbot/PuderBot/releases/latest">Download</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Dein Twitch-Chat.<br><span>Alles in einem Fenster.</span></h1>
+    <p class="lead">PuderBot beantwortet Befehle, begrüßt Follower und Abos, hilft beim Moderieren, zeigt Emotes und Statistiken und steuert dein Spotify. Kostenlos.</p>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/derpuderbot/PuderBot/releases/latest">⬇ Für Windows laden</a>
+      <a class="btn" href="#funktionen">Funktionen ansehen</a>
+    </div>
+    <div class="facts">
+      <div><strong data-count="4">4</strong><small>Emote-Quellen</small></div>
+      <div><strong data-count="30">30</strong><small>Mod-Befehle und mehr</small></div>
+      <div><strong data-count="0" data-suffix=" €">0 €</strong><small>kostenlos</small></div>
+    </div>
+  </div>
+  <div class="mascot"><i></i><img src="img/logo.webp" alt="PuderBot-Maskottchen: Bär mit Kopfhörern"></div>
+</header>
+
+<section id="funktionen"><div class="wrap">
+  <h2 class="reveal">Was er kann</h2>
+  <p class="reveal">Von der Begrüßung bis zum Bann, ohne ein zweites Werkzeug offen zu haben.</p>
+  <div class="grid">
+    <article class="card reveal"><div class="icon">💬</div><h3>Eigene Befehle</h3><p>Mit Zählern, Cooldown, Rechten, Zufallstexten und Variablen wie {user} oder {count}. Per Häkchen an- und abschaltbar.</p></article>
+    <article class="card reveal"><div class="icon">🎉</div><h3>Events</h3><p>Follower, Abos, Resubs, geschenkte Abos und Raids begrüßen, inklusive Shoutout. Texte mit Vorschau anpassen.</p></article>
+    <article class="card reveal"><div class="icon">🛡️</div><h3>Moderation</h3><p>Löschen, Timeout und Bann per Klick, Chat-Befehle wie /mod oder /slow, AutoMod erlauben oder ablehnen, Protokoll aller Modaktionen.</p></article>
+    <article class="card reveal"><div class="icon">😄</div><h3>Chat mit Emotes</h3><p>Twitch, BetterTTV, 7TV und FrankerFaceZ, auch animiert. Emote-Menü, Abzeichen, eigene Anmeldung und Popout-Fenster.</p></article>
+    <article class="card reveal"><div class="icon">📈</div><h3>Statistik</h3><p>Rangliste der Chatter, Verlauf von Followern, Abos und Zuschauern, automatisch erkannte Stream-Sitzungen.</p></article>
+    <article class="card reveal"><div class="icon">🎵</div><h3>Spotify</h3><p>!song zeigt den laufenden Titel, !skip, !pause und !play steuern die Desktop-App. Ohne Spotify-Anmeldung.</p></article>
+    <article class="card reveal"><div class="icon">🌐</div><h3>Web-Dashboard</h3><p>Von anderen Geräten aus mitschauen und helfen. Rollen und Einzelrechte, ab Werk ausgeschaltet.</p></article>
+    <article class="card reveal"><div class="icon">🎨</div><h3>Dein Design</h3><p>Farben, Schrift, Transparenz, Vorlagen und eigene Themes. Karten und Bereiche frei anordnen.</p></article>
+    <article class="card reveal"><div class="icon">⬆️</div><h3>Updates</h3><p>Das Programm findet neue Versionen selbst und installiert sie nach deinem Okay mit Prüfsummen-Kontrolle.</p></article>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <h2 class="reveal">Probier die Befehle aus</h2>
+  <p class="reveal">Eine Nachahmung mit Beispielantworten, hier wird nichts an Twitch gesendet.</p>
+  <div class="demo">
+    <div class="panel reveal"><div class="bar"><span class="live"></span> Live-Chat</div><div id="chat" aria-live="polite"></div></div>
+    <div class="panel reveal"><div class="bar">Tippe auf einen Befehl</div>
+      <div class="cmds">
+        <button data-cmd="!song">!song</button><button data-cmd="!death">!death</button><button data-cmd="!boss">!boss</button>
+        <button data-cmd="!so Lisa">!so</button><button data-cmd="!clip">!clip</button><button data-cmd="!skip">!skip</button>
+        <button data-cmd="/slow 10">/slow</button><button data-cmd="/timeout Spammer 10m">/timeout</button><button data-cmd="/vip Max">/vip</button>
+      </div>
+      <p class="hint">Befehle mit ! kann der Chat nutzen (je nach Recht), Befehle mit / nur Streamer und Mods.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="einblick"><div class="wrap">
+  <h2 class="reveal">Ein Blick ins Programm</h2>
+  <p class="reveal">Alle Bilder zeigen Beispieldaten.</p>
+  <div class="tabs reveal" role="tablist">
+    <button role="tab" aria-selected="true" data-img="uebersicht" data-text="Übersicht: Zahlen, Aktivität und Live-Chat mit AutoMod">Übersicht</button>
+    <button role="tab" aria-selected="false" data-img="befehle" data-text="Befehle anlegen, ändern und per Häkchen schalten">Befehle</button>
+    <button role="tab" aria-selected="false" data-img="events" data-text="Begrüßungstexte mit Vorschau und Test im Chat">Events</button>
+    <button role="tab" aria-selected="false" data-img="statistik" data-text="Rangliste, Verläufe und vergangene Streams">Statistik</button>
+    <button role="tab" aria-selected="false" data-img="fernzugriff" data-text="Wer ins Web-Dashboard darf, bestimmst du">Fernzugriff</button>
+    <button role="tab" aria-selected="false" data-img="design" data-text="Farben, Schrift und Aufbau selbst wählen">Design</button>
+    <button role="tab" aria-selected="false" data-img="hell" data-text="Auch in Hell">Helles Theme</button>
+  </div>
+  <div class="shot reveal" id="shot"><img id="shotImg" src="img/uebersicht.webp" width="1304" height="823" alt="Übersicht: Zahlen, Aktivität und Live-Chat mit AutoMod"></div>
+  <p class="caption" id="caption">Übersicht: Zahlen, Aktivität und Live-Chat mit AutoMod</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="reveal">
+    <h2>Web-Dashboard</h2>
+    <p>Das Web-Dashboard läuft direkt im Programm. Du gibst einzelnen Personen genau die Rechte, die sie brauchen.</p>
+    <ul class="check">
+      <li>Rollen Viewer, Moderator, Administrator oder benutzerdefiniert</li>
+      <li>Passwörter nur als Hash gespeichert, Sperre nach Fehlversuchen</li>
+      <li>HTTPS im Heimnetz, von unterwegs über einen Tunnel-Dienst</li>
+      <li>Zugangsdaten und Tokens sind über das Web nie erreichbar</li>
+      <li>Aktive Sitzungen ansehen und einzeln abmelden</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="demnaechst" class="soon"><div class="wrap">
+  <h2 class="reveal">Demnächst</h2>
+  <p class="reveal">Diese Funktionen kommen erst später und sind <strong>noch nicht</strong> in der aktuellen Download-Version enthalten. Ein Termin steht nicht fest, Einzelheiten können sich ändern.</p>
+  <div class="grid">
+    <article class="card reveal"><span class="badge">Bald</span><div class="icon">🔔</div><h3>Alertbox für OBS</h3><p>Eigene GIFs, Videos und Sounds bei Follows, Abos und Raids als Browserquelle, mit Text, Lautstärke und Dauer pro Ereignis.</p></article>
+    <article class="card reveal"><span class="badge">Bald</span><div class="icon">💎</div><h3>Bits und Kanalpunkte</h3><p>Der Bot erkennt Bits und eingelöste Belohnungen. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</p></article>
+    <article class="card reveal"><span class="badge">Bald</span><div class="icon">🎧</div><h3>Songwünsche</h3><p>Kanalpunkte einlösen und der Song landet in der Spotify-Warteschlange, mit Sperrlisten und Freigabe. Dafür ist Spotify Premium nötig.</p></article>
+  </div>
+  <div class="gallery">
+    <figure class="reveal"><a href="img/alertbox.webp"><img src="img/alertbox.webp" width="1304" height="823" loading="lazy" alt="Seite Alerts mit Auswahl von Bild, Sound und Text je Ereignis"></a><figcaption>Alertbox einstellen: Bild, Sound und Text je Ereignis</figcaption></figure>
+    <figure class="reveal"><a href="img/songwuensche.webp"><img src="img/songwuensche.webp" width="1304" height="823" loading="lazy" alt="Seite Songwünsche mit Regeln und Warteliste"></a><figcaption>Songwünsche mit Regeln und Freigabe</figcaption></figure>
+    <figure class="reveal wide"><a href="img/alert.webp"><img src="img/alert.webp" width="800" height="450" loading="lazy" alt="Beispiel-Alert mit Maskottchen und dem Text Mira folgt jetzt"></a><figcaption>So erscheint ein Alert im Stream (Beispiel)</figcaption></figure>
+  </div>
+  <div class="stage reveal"><small>Vorschau verschiedener Ereignisse</small><div id="toast" aria-hidden="true"></div></div>
+</div></section>
+
+<section id="aufbau"><div class="wrap">
+  <h2 class="reveal">So ist er aufgebaut</h2>
+  <p class="reveal">Alles läuft auf deinem PC. Es gibt keinen Server dazwischen.</p>
+  <div class="scroll reveal">
+    <svg class="flow" viewBox="0 0 980 360" role="img" aria-label="Twitch, Emote-Dienste und Spotify sind mit PuderBot auf deinem PC verbunden, der Oberfläche, Datenbank und Web-Dashboard bedient">
+      <path class="wire" d="M210 70 C300 70 300 160 390 165"/><path class="wire" d="M210 180 L390 180"/><path class="wire" d="M210 290 C300 290 300 200 390 195"/>
+      <path class="wire" d="M590 165 C680 160 680 70 770 70"/><path class="wire" d="M590 180 L770 180"/><path class="wire" d="M590 195 C680 200 680 290 770 290"/>
+      <g><rect class="box" x="20" y="35" width="190" height="70" rx="14"/><text x="115" y="66">Twitch</text><text class="sub" x="115" y="87">Chat · Helix · EventSub</text></g>
+      <g><rect class="box" x="20" y="145" width="190" height="70" rx="14"/><text x="115" y="176">Emote-Dienste</text><text class="sub" x="115" y="197">BTTV · 7TV · FFZ</text></g>
+      <g><rect class="box" x="20" y="255" width="190" height="70" rx="14"/><text x="115" y="286">Spotify-App</text><text class="sub" x="115" y="307">auf demselben PC</text></g>
+      <g><rect class="box core" x="390" y="130" width="200" height="100" rx="18"/><text x="490" y="175" style="font-size:20px">PuderBot</text><text class="sub" x="490" y="200">läuft auf deinem Windows-PC</text></g>
+      <g><rect class="box" x="770" y="35" width="190" height="70" rx="14"/><text x="865" y="66">Oberfläche</text><text class="sub" x="865" y="87">Programmfenster</text></g>
+      <g><rect class="box" x="770" y="145" width="190" height="70" rx="14"/><text x="865" y="176">Daten</text><text class="sub" x="865" y="197">SQLite · verschlüsselte Tokens</text></g>
+      <g><rect class="box" x="770" y="255" width="190" height="70" rx="14"/><text x="865" y="286">Web-Dashboard</text><text class="sub" x="865" y="307">im Browser</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2 class="reveal">In vier Schritten startklar</h2>
+  <p class="reveal">Windows 10 oder 11 mit 64 Bit. Mehr brauchst du nicht zu installieren.</p>
+  <ol class="steps">
+    <li class="reveal"><a href="https://github.com/derpuderbot/PuderBot/releases/latest">PuderBotGUI.exe laden</a> und in einen eigenen Ordner legen.</li>
+    <li class="reveal">Auf <a href="https://dev.twitch.tv/console/apps">dev.twitch.tv</a> eine App mit Client-Typ „Public“ anlegen und die Client-ID kopieren.</li>
+    <li class="reveal">Im Programm unter „Einstellungen“ Kanal und Client-ID eintragen.</li>
+    <li class="reveal">Den Anmeldelink aus dem „Protokoll“ bestätigen. Fertig.</li>
+  </ol>
+  <div style="margin-top:28px">
+    <details class="reveal"><summary>Windows warnt: „Der Computer wurde durch Windows geschützt“</summary><p>Die Datei ist nicht signiert. Über „Weitere Informationen“ und „Trotzdem ausführen“ startest du sie. Lade sie nur von der Release-Seite dieses Projekts.</p></details>
+    <details class="reveal"><summary>Brauche ich ein zweites Twitch-Konto?</summary><p>Nein. Der Bot kann mit deinem eigenen Account schreiben. Ein eigener Bot-Account ist möglich und besser erkennbar.</p></details>
+    <details class="reveal"><summary>Welche Daten werden gespeichert?</summary><p>Alles bleibt auf deinem PC. Die Statistik speichert von Chattern nur Name und Nachrichtenzahl. Der Aktivitätsverlauf enthält Befehle, Events und Modaktionen, bei Löschungen auch den gelöschten Text.</p></details>
+  </div>
+  <div class="btns reveal" style="margin-top:28px;justify-content:center"><a class="btn main" href="https://github.com/derpuderbot/PuderBot/releases/latest">⬇ Jetzt herunterladen</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>PuderBot · <a href="https://github.com/derpuderbot/PuderBot/releases/latest">Download auf GitHub</a></p>
+  <p>Kein offizielles Produkt von Twitch, Spotify, BetterTTV, 7TV oder FrankerFaceZ. Diese Seite setzt keine Cookies und lädt nichts von fremden Servern.</p>
+</div></footer>
+
+<script>
+"use strict";
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+
+// Einblenden beim Scrollen, Zahlen hochzaehlen
+const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("show"); seen.unobserve(e.target); }
+}), { threshold: .12 });
+$$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; seen.observe(el); });
+if (!still) $$("[data-count]").forEach((el) => {
+  const goal = +el.dataset.count, start = performance.now();
+  const step = (now) => { const p = Math.min(1, (now - start) / 1400);
+    el.textContent = Math.round(goal * p) + (el.dataset.suffix || ""); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+
+// Lichtfleck auf den Karten
+$$(".card").forEach((card) => card.addEventListener("pointermove", (e) => {
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--x", e.clientX - r.left + "px"); card.style.setProperty("--y", e.clientY - r.top + "px");
+}));
+
+// Fortschrittsbalken, aktiver Menuepunkt, Kippeffekt der Bilder
+const links = $$('nav a[href^="#"]');
+function scrolled() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.width = (max ? scrollY / max * 100 : 0) + "%";
+  let current = "";
+  $$("section[id]").forEach((s) => { if (s.getBoundingClientRect().top < innerHeight / 2) current = "#" + s.id; });
+  links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === current));
+  const top = $("#shot").getBoundingClientRect().top;
+  $("#shot").style.setProperty("--tilt", still ? "0deg" : Math.max(0, Math.min(9, top / innerHeight * 12)) + "deg");
+}
+addEventListener("scroll", scrolled, { passive: true }); scrolled();
+
+// Bilder-Reiter, mit automatischem Weiterschalten bis zum ersten Klick
+const tabs = $$('[role="tab"]');
+let auto = 0, index = 0;
+function show(i) {
+  index = i;
+  tabs.forEach((t, k) => t.setAttribute("aria-selected", k === i));
+  const t = tabs[i], img = new Image();
+  img.id = "shotImg"; img.src = `img/${t.dataset.img}.webp`; img.alt = t.dataset.text; img.width = 1304; img.height = 823;
+  $("#shotImg").replaceWith(img);
+  $("#caption").textContent = t.dataset.text;
+}
+tabs.forEach((t, i) => t.addEventListener("click", () => { clearInterval(auto); show(i); }));
+if (!still) auto = setInterval(() => show((index + 1) % tabs.length), 5000);
+
+// Nachgestellter Chat (nur textContent, nichts verlaesst die Seite)
+const colors = { Lisa: "#ff69b4", Max: "#4ea1ff", Nina: "#3ddc97", Du: "#ffc857", PuderBot: "#2ee6ff", Spammer: "#ff5c7a" };
+let deaths = 36, wins = 13;
+function say(name, text) {
+  const line = document.createElement("div"), who = document.createElement("b");
+  who.textContent = name; who.style.color = colors[name] || "#c77dff";
+  line.append(who, text); $("#chat").append(line);
+  while ($("#chat").childElementCount > 9) $("#chat").firstChild.remove();
+  return line;
+}
+const answers = {
+  "!song": () => "🎵 Gerade läuft: Beispielband – Nachtfahrt",
+  "!death": () => `💀 Tod Nr. ${++deaths}! Der Boss schuldet dir langsam Miete.`,
+  "!boss": () => `Der Boss hat schon ${++wins} mal gewonnen.`,
+  "!so Lisa": () => "Schaut bei Lisa vorbei: https://twitch.tv/Lisa 💜",
+  "!clip": () => "🎬 Clip erstellt: clips.twitch.tv/Beispiel",
+  "!skip": () => "⏭️ Nächster Song",
+  "/slow 10": () => "/slow ausgeführt.",
+  "/timeout Spammer 10m": () => "Spammer: Timeout für 600 s",
+  "/vip Max": () => "/vip Max ausgeführt."
+};
+$$("[data-cmd]").forEach((button) => button.addEventListener("click", () => {
+  const cmd = button.dataset.cmd;
+  stopIdle();
+  say("Du", cmd);
+  setTimeout(() => {
+    if (cmd.startsWith("/timeout")) $$("#chat div").forEach((d) => { if (d.firstChild.textContent === "Spammer") d.classList.add("gone"); });
+    say("PuderBot", answers[cmd]());
+  }, 450);
+}));
+const script = [["Lisa", "Guten Abend zusammen! 👋"], ["Max", "endlich Boss-Abend"], ["Nina", "!song"],
+  ["PuderBot", "🎵 Gerade läuft: Beispielband – Nachtfahrt"], ["Spammer", "Billige Follower kaufen!!!"],
+  ["PuderBot", "Willkommen in der Familie, Mira! 💜"], ["Lisa", "der Sprung war knapp 😂"]];
+let step = 0, idle = 0;
+const next = () => { say(...script[step++ % script.length]); };
+const stopIdle = () => clearInterval(idle);
+for (let i = 0; i < 3; i++) next();
+if (!still) idle = setInterval(next, 2200);
+
+// Vorschau der Alerts (nur Darstellung)
+const toasts = [["💜", "Mira folgt jetzt!"], ["🎉", "Ben ist seit 14 Monaten dabei!"], ["💎", "Kim spendet 500 Bits!"],
+  ["🎧", "Lisa wünscht sich „Nachtfahrt“"], ["🚀", "Raid mit 42 Leuten!"]];
+let turn = 0;
+function toast() {
+  const [icon, text] = toasts[turn++ % toasts.length];
+  const node = document.createElement("div"), symbol = document.createElement("span");
+  node.className = "toast"; symbol.textContent = icon; node.append(symbol, text);
+  $("#toast").replaceChildren(node);
+}
+toast();
+if (!still) setInterval(toast, 2600);
+
+// Schwebende Pixel im Hintergrund
+const canvas = $("#pixels"), ctx = canvas.getContext("2d");
+let dots = [];
+function size() {
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  dots = Array.from({ length: Math.min(70, innerWidth / 18) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    s: 2 + Math.random() * 6, v: .15 + Math.random() * .5, c: Math.random() < .7 ? "#9b4dff" : "#2ee6ff", a: .08 + Math.random() * .3 }));
+}
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const d of dots) {
+    d.y -= d.v; if (d.y < -10) { d.y = canvas.height + 10; d.x = Math.random() * canvas.width; }
+    ctx.globalAlpha = d.a; ctx.fillStyle = d.c; ctx.fillRect(d.x, d.y, d.s, d.s);
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener("resize", size); size(); draw();
+</script>
+</body>
+</html>
