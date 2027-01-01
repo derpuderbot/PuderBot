@@ -113,7 +113,7 @@ details p{color:var(--muted);margin-top:8px}
 .log code{font:13px Consolas,monospace;color:var(--text)}
 @media(max-width:560px){.log summary{grid-template-columns:46px 1fr 14px}.log details>div{padding-left:18px}}
 .soon .card{border-style:dashed}
-@media(min-width:861px){.soon .grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:861px){.soon .grid{grid-template-columns:repeat(2,1fr)}}
 .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--pink));margin-bottom:12px}
 .stage{margin-top:26px;border:1px dashed var(--line);border-radius:18px;background:#0d0a1f;height:190px;display:grid;place-items:center;overflow:hidden;position:relative}
 .stage small{position:absolute;left:14px;top:10px;color:var(--muted)}
@@ -173,6 +173,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <article class="card reveal"><div class="icon">😄</div><h3>Chat mit Emotes</h3><p>Twitch, BetterTTV, 7TV und FrankerFaceZ, auch animiert. Emote-Menü, Abzeichen, eigene Anmeldung und Popout-Fenster.</p></article>
     <article class="card reveal"><div class="icon">📈</div><h3>Statistik</h3><p>Rangliste der Chatter, Verlauf von Followern, Abos und Zuschauern, automatisch erkannte Stream-Sitzungen.</p></article>
     <article class="card reveal"><div class="icon">🎵</div><h3>Spotify</h3><p>!song zeigt den laufenden Titel, !skip, !pause und !play steuern die Desktop-App. Ohne Spotify-Anmeldung.</p></article>
+    <article class="card reveal"><div class="icon">🔔</div><h3>Alertbox für OBS</h3><p>Eigene GIFs, Videos und Sounds bei Follows, Abos und Raids als Browserquelle, mit Text, Lautstärke und Dauer pro Ereignis.</p></article>
+    <article class="card reveal"><div class="icon">💎</div><h3>Bits und Kanalpunkte</h3><p>Der Bot erkennt Bits und eingelöste Belohnungen. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</p></article>
     <article class="card reveal"><div class="icon">🌐</div><h3>Web-Dashboard</h3><p>Von anderen Geräten aus mitschauen und helfen. Rollen und Einzelrechte, ab Werk ausgeschaltet.</p></article>
     <article class="card reveal"><div class="icon">🎨</div><h3>Dein Design</h3><p>Farben, Schrift, Transparenz, Vorlagen und eigene Themes. Karten und Bereiche frei anordnen.</p></article>
     <article class="card reveal"><div class="icon">⬆️</div><h3>Updates</h3><p>Das Programm findet neue Versionen selbst und installiert sie nach deinem Okay mit Prüfsummen-Kontrolle.</p></article>
@@ -225,12 +227,20 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
   </div>
 </div></section>
 
+<section id="alerts"><div class="wrap">
+  <h2 class="reveal">Alerts für OBS</h2>
+  <p class="reveal">Adresse kopieren, in OBS als Browserquelle einfügen, fertig. Bild, Ton und Text stellst du je Ereignis ein. Alle Bilder zeigen Beispieldaten.</p>
+  <div class="stage reveal"><small>Vorschau verschiedener Ereignisse</small><div id="toast" aria-hidden="true"></div></div>
+  <div class="gallery">
+    <figure class="reveal wide"><a href="img/alertbox.webp"><img src="img/alertbox.webp" width="1306" height="824" loading="lazy" alt="Seite Alerts mit Auswahl von Bild, Sound und Text je Ereignis"></a><figcaption>Alertbox einstellen: Bild, Sound und Text je Ereignis</figcaption></figure>
+    <figure class="reveal wide"><a href="img/alert.webp"><img src="img/alert.webp" width="800" height="450" loading="lazy" alt="Beispiel-Alert mit Maskottchen und dem Text Mira folgt jetzt"></a><figcaption>So erscheint ein Alert im Stream (Beispiel)</figcaption></figure>
+  </div>
+</div></section>
+
 <section id="demnaechst" class="soon"><div class="wrap">
   <h2 class="reveal">Demnächst</h2>
   <p class="reveal">Diese Funktionen kommen erst später und sind <strong>noch nicht</strong> in der aktuellen Download-Version enthalten. Alle Bilder zeigen Beispieldaten. Ein Termin steht nicht fest, Einzelheiten können sich ändern.</p>
   <div class="grid">
-    <article class="card reveal"><span class="badge">Bald</span><div class="icon">🔔</div><h3>Alertbox für OBS</h3><p>Eigene GIFs, Videos und Sounds bei Follows, Abos und Raids als Browserquelle, mit Text, Lautstärke und Dauer pro Ereignis.</p></article>
-    <article class="card reveal"><span class="badge">Bald</span><div class="icon">💎</div><h3>Bits und Kanalpunkte</h3><p>Der Bot erkennt Bits und eingelöste Belohnungen. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</p></article>
     <article class="card reveal"><span class="badge">Bald</span><div class="icon">🎧</div><h3>Songwünsche</h3><p>Kanalpunkte einlösen und der Song landet in der Spotify-Warteschlange, mit Sperrlisten und Freigabe. Dafür ist Spotify Premium nötig.</p></article>
     <article class="card reveal"><span class="badge">Bald</span><div class="icon">⏰</div><h3>Automatische Befehle</h3><p>Der Bot schreibt Regeln, Links oder Hinweise von selbst: nach einer bestimmten Zeit, nach einer Anzahl Nachrichten oder beidem. Auf Wunsch nur, wenn du live bist.</p></article>
     <article class="card reveal"><span class="badge">Bald</span><div class="icon">✉️</div><h3>Mods per Link einladen</h3><p>Rechte anhaken, Link verschicken, fertig. Mods brauchen nur den Browser und legen ihr Passwort selbst fest. Für den Zugriff von unterwegs brauchst nur du Tailscale.</p></article>
@@ -240,11 +250,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <figure class="reveal wide"><a href="img/web-uebersicht.webp"><img src="img/web-uebersicht.webp" width="1304" height="823" loading="lazy" alt="Web-Dashboard mit Menü, Zahlen, Aktivität und Live-Chat im Design des Programms"></a><figcaption>Das neue Web-Dashboard im Browser</figcaption></figure>
     <figure class="reveal"><a href="img/einladen.webp"><img src="img/einladen.webp" width="1304" height="823" loading="lazy" alt="Seite Fernzugriff mit dem Fenster Mod einladen und den einzelnen Rechten"></a><figcaption>Mods einladen und Rechte einzeln vergeben</figcaption></figure>
     <figure class="reveal"><a href="img/web-befehle.webp"><img src="img/web-befehle.webp" width="1304" height="823" loading="lazy" alt="Befehl im Browser ändern mit Wer darf, Cooldown, Antwort und Automatik"></a><figcaption>Befehle im Browser ändern, auch automatische</figcaption></figure>
-    <figure class="reveal"><a href="img/alertbox.webp"><img src="img/alertbox.webp" width="1304" height="823" loading="lazy" alt="Seite Alerts mit Auswahl von Bild, Sound und Text je Ereignis"></a><figcaption>Alertbox einstellen: Bild, Sound und Text je Ereignis</figcaption></figure>
-    <figure class="reveal"><a href="img/songwuensche.webp"><img src="img/songwuensche.webp" width="1304" height="823" loading="lazy" alt="Seite Songwünsche mit Regeln und Warteliste"></a><figcaption>Songwünsche mit Regeln und Freigabe</figcaption></figure>
-    <figure class="reveal wide"><a href="img/alert.webp"><img src="img/alert.webp" width="800" height="450" loading="lazy" alt="Beispiel-Alert mit Maskottchen und dem Text Mira folgt jetzt"></a><figcaption>So erscheint ein Alert im Stream (Beispiel)</figcaption></figure>
+    <figure class="reveal wide"><a href="img/songwuensche.webp"><img src="img/songwuensche.webp" width="1304" height="823" loading="lazy" alt="Seite Songwünsche mit Regeln und Warteliste"></a><figcaption>Songwünsche mit Regeln und Freigabe</figcaption></figure>
   </div>
-  <div class="stage reveal"><small>Vorschau verschiedener Ereignisse</small><div id="toast" aria-hidden="true"></div></div>
 </div></section>
 
 <section id="aufbau"><div class="wrap">
@@ -288,9 +295,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
   <div class="log reveal">
     <h3>Aktueller Download</h3>
     <div class="list">
-      <details><summary><b>1.0.0</b><span>Erste veröffentlichte Version</span></summary><div>
-      <p>Erste veröffentlichte Version:</p>
-      <ul><li>Befehle und Events</li><li>Chat mit Emotes von Twitch, BetterTTV, 7TV und FrankerFaceZ, eigene Chat-Anmeldung</li><li>Moderation</li><li>Spotify-Steuerung</li><li>Statistik und Stream-Sitzungen</li><li>Web-Dashboard mit Rollen (ab Werk aus)</li><li>Themes und Layout</li></ul>
+      <details><summary><b>1.3.0</b><span>Alertbox für OBS, Bits und Kanalpunkte</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Alertbox als Browserquelle für OBS: Bild, GIF oder Video, Ton, Lautstärke, Dauer und Text je Ereignis, mit Testknopf.</li><li>Der Bot erkennt Bits und Kanalpunkte. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</li><li>Chatnachrichten zu Bits und Kanalpunkten (ab Werk aus).</li></ul>
       </div></details>
     </div>
     <h3>Kommende Versionen <small>noch nicht zum Herunterladen</small></h3>
@@ -341,10 +348,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
       <h3>Neu</h3>
       <ul><li>Songwünsche per Kanalpunkte: Titel und Interpret oder Spotify-Link, der Song landet in der Spotify-Warteschlange. Dafür ist Spotify Premium nötig.</li><li>Regeln: Explicit sperren, maximale Länge, gesperrte Wörter und Künstler, Sperre gegen Wiederholungen, auf Wunsch erst nach Freigabe.</li></ul>
       </div></details>
-      <details><summary><b>1.3.0</b><span>Alertbox für OBS, Bits und Kanalpunkte</span></summary><div>
-      <h3>Neu</h3>
-      <ul><li>Alertbox als Browserquelle für OBS: Bild, GIF oder Video, Ton, Lautstärke, Dauer und Text je Ereignis, mit Testknopf.</li><li>Der Bot erkennt Bits und Kanalpunkte. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</li><li>Chatnachrichten zu Bits und Kanalpunkten (ab Werk aus).</li></ul>
-      </div></details>
+    </div>
+    <h3>Ältere Versionen <small>alles davon steckt auch in 1.3.0</small></h3>
+    <div class="list">
       <details><summary><b>1.2.0</b><span>Programm aktualisiert sich selbst</span></summary><div>
       <h3>Neu</h3>
       <ul><li>Das Programm sucht beim Start nach neuen Versionen. Installiert wird erst nach Bestätigung und nur bei passender Prüfsumme.</li></ul>
@@ -358,6 +364,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
       <ul><li>Chat-Befehle wie <code>/ban</code>, <code>/timeout</code>, <code>/mod</code>, <code>/vip</code>, <code>/slow</code> und <code>/raid</code> (Liste mit <code>/help</code>).</li><li>AutoMod-Nachrichten im Chat erlauben oder ablehnen.</li><li>Symbole zum Löschen, für Timeout und Bann vor jeder Nachricht.</li><li>Modaktionen in der Übersicht.</li><li>Emote-Menü mit Reitern für Twitch, BetterTTV, 7TV und FrankerFaceZ.</li><li>Chat als Popout-Fenster.</li><li>Zuschauer-Karte in der Übersicht, ausblendbar.</li></ul>
       <h3>Geändert</h3>
       <ul><li>Gelöschte Nachrichten bleiben durchgestrichen stehen.</li></ul>
+      </div></details>
+      <details><summary><b>1.0.0</b><span>Erste veröffentlichte Version</span></summary><div>
+      <p>Erste veröffentlichte Version:</p>
+      <ul><li>Befehle und Events</li><li>Chat mit Emotes von Twitch, BetterTTV, 7TV und FrankerFaceZ, eigene Chat-Anmeldung</li><li>Moderation</li><li>Spotify-Steuerung</li><li>Statistik und Stream-Sitzungen</li><li>Web-Dashboard mit Rollen (ab Werk aus)</li><li>Themes und Layout</li></ul>
       </div></details>
     </div>
   </div>
@@ -459,7 +469,7 @@ if (!still) idle = setInterval(next, 2200);
 
 // Vorschau der Alerts (nur Darstellung)
 const toasts = [["💜", "Mira folgt jetzt!"], ["🎉", "Ben ist seit 14 Monaten dabei!"], ["💎", "Kim spendet 500 Bits!"],
-  ["🎧", "Lisa wünscht sich „Nachtfahrt“"], ["🚀", "Raid mit 42 Leuten!"]];
+  ["💧", "Lisa löst Trink Wasser ein!"], ["🚀", "Raid mit 42 Leuten!"]];
 let turn = 0;
 function toast() {
   const [icon, text] = toasts[turn++ % toasts.length];
