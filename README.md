@@ -4,7 +4,7 @@
 
 Kostenloser Twitch-Chat-Bot für Windows. Er läuft auf deinem eigenen PC: Einstellungen, Befehle und Statistiken bleiben bei dir, ein PuderBot-Konto gibt es nicht.
 
-**[⬇ Version 1.3.0 herunterladen](https://github.com/derpuderbot/PuderBot/releases/latest)**  ·  **[Projektseite mit Demo](https://derpuderbot.github.io/PuderBot/)**  ·  **[Discord](https://discord.gg/7yaEkRby6D)**
+**[⬇ Version 1.4.0 herunterladen](https://github.com/derpuderbot/PuderBot/releases/latest)**  ·  **[Projektseite mit Demo](https://derpuderbot.github.io/PuderBot/)**  ·  **[Discord](https://discord.gg/7yaEkRby6D)**
 
 Hier gibt es das fertige Programm und die Projektseite. Der Quellcode ist nicht öffentlich.
 
@@ -19,17 +19,17 @@ Hier gibt es das fertige Programm und die Projektseite. Der Quellcode ist nicht 
 - **Moderation:** Löschen, Timeout und Bann per Klick, AutoMod, Chat-Befehle wie `/slow` oder `/vip`
 - **Chat** mit Emotes von Twitch, BetterTTV, 7TV und FrankerFaceZ
 - **Clips** per `!clip`, auf Wunsch auch nach Discord
-- **Spotify:** Titel anzeigen und steuern
+- **Spotify:** Titel anzeigen und steuern, Songwünsche per Kanalpunkte
 - **Statistik:** Rangliste der Chatter, Verläufe und vergangene Streams
 - **Web-Dashboard** mit Rollen und Einzelrechten (ab Werk aus)
 - **Design:** Farben, Schrift, Vorlagen und Aufbau
 
-## Neu in 1.3.0
+## Neu in 1.4.0
 
-- Alertbox als Browserquelle für OBS: Bild, GIF oder Video, Ton, Lautstärke, Dauer und Text je Ereignis
-- Der Bot erkennt Bits und Kanalpunkte
+- **Songwünsche per Kanalpunkte:** Zuschauer schreiben Titel und Interpret oder einen Spotify-Link, der Song landet in deiner Spotify-Warteschlange (Spotify Premium nötig)
+- Regeln dafür: Explicit sperren, maximale Länge, gesperrte Wörter und Künstler, keine Wiederholungen, auf Wunsch erst nach Freigabe
 
-Alle Versionen stehen im [Changelog](https://derpuderbot.github.io/PuderBot/#changelog), geplante Funktionen unter [Demnächst](https://derpuderbot.github.io/PuderBot/#demnaechst).
+Alle Versionen stehen im [Changelog](https://derpuderbot.github.io/PuderBot/#changelog), geplante Funktionen in der [Roadmap](https://derpuderbot.github.io/PuderBot/#roadmap). Ältere Versionen gibt es unter [Releases](https://github.com/derpuderbot/PuderBot/releases).
 
 ## Installation
 
@@ -43,6 +43,10 @@ Kurzfassung. Ausführlich mit Ordnerstruktur und Problemlösungen: **[Schritt-f�
 
 **Kanalpunkte und Abo-Zahl** gibt Twitch nur dem Streamer. Dafür meldet er sich unter **Einstellungen → Streamer anmelden** an. Kanalpunkte brauchen Affiliate- oder Partner-Status.
 
+## Spotify und Songwünsche
+
+`!song`, `!skip` und Co. brauchen nur die Spotify-App für Windows auf demselben PC. Für Songwünsche legst du einmal eine eigene App bei Spotify an: **[Spotify-Anleitung](SPOTIFY.md)**
+
 ## Alertbox in OBS einrichten
 
 1. Unter **Alerts** „Alertbox einschalten“ anhaken.
@@ -55,13 +59,13 @@ Die Adresse ist geheim, zeig sie nicht im Stream.
 
 Das Programm sucht beim Start nach neuen Versionen und installiert sie nach deiner Bestätigung. Einstellungen und Daten bleiben erhalten.
 
-**Umstieg von 1.0.0:** Diese Version aktualisiert sich nicht selbst. Ersetze die alte `PuderBotGUI.exe` einmal von Hand durch die neue und klicke danach über dem Chat auf **Neu anmelden**.
+**Umstieg von 1.0.0, 1.1.0 oder 1.1.1:** Diese Versionen aktualisieren sich nicht selbst. Ersetze die alte `PuderBotGUI.exe` einmal von Hand durch die neue und klicke danach über dem Chat auf **Neu anmelden**.
 
 ## Daten
 
-Alles bleibt auf deinem PC, im selben Ordner wie das Programm. Gib `config.json`, die Token-Dateien, `chat_account.json`, `puderbot.db` und die Dateien mit `web_` am Anfang nicht weiter. Auch `puderbot.log` und `aktivitaet.jsonl` enthalten Nutzernamen.
+Alles bleibt auf deinem PC, im selben Ordner wie das Programm. Gib `config.json`, die Token-Dateien, `chat_account.json`, `spotify.json`, `puderbot.db` und die Dateien mit `web_` am Anfang nicht weiter. Auch `puderbot.log` und `aktivitaet.jsonl` enthalten Nutzernamen.
 
-Der Bot verbindet sich mit Twitch, den Emote-Diensten und GitHub (Update-Suche), mit Discord nur, wenn du einen Webhook einträgst.
+Der Bot verbindet sich mit Twitch, den Emote-Diensten und GitHub (Update-Suche), mit Spotify nur für Songwünsche, mit Discord nur, wenn du einen Webhook einträgst.
 
 ## Fragen, Fehler und Wünsche
 

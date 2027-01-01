@@ -1,6 +1,6 @@
 # PuderBot installieren: Schritt für Schritt
 
-Stand: Version 1.3.0
+Stand: Version 1.4.0
 
 Die Schritte 1 bis 6 reichen, damit der Bot läuft. Alles ab Schritt 7 kannst du auch später machen.
 
@@ -136,7 +136,9 @@ Auch diese Adresse ist geheim.
 
 ### Spotify
 
-Installiere die Spotify-App für Windows auf demselben PC und starte einen Song. Mehr ist nicht nötig. Spotify im Browser oder am Handy erkennt der Bot nicht.
+Installiere die Spotify-App für Windows auf demselben PC und starte einen Song. Für `!song`, `!skip` und Co. ist mehr nicht nötig. Spotify im Browser oder am Handy erkennt der Bot dabei nicht.
+
+**Songwünsche per Kanalpunkte** brauchen Spotify Premium und eine eigene App bei Spotify. Wie das geht, steht in der [Spotify-Anleitung](SPOTIFY.md).
 
 ### Web-Dashboard für Mods
 
@@ -164,6 +166,7 @@ Der Bot legt diese Dateien selbst an, manche erst, wenn du die Funktion nutzt.
 | `tokens.json`, `tokens.json.bak` | Anmeldung des Bots | **nein** |
 | `streamer_tokens.json` | Anmeldung des Streamers | **nein** |
 | `chat_account.json` | Anmeldung für den Chat im Programm | **nein** |
+| `spotify.json` | Anmeldung bei Spotify für Songwünsche | **nein** |
 | `web_cert.pem`, `web_key.pem` | Zertifikat und Schlüssel des Web-Dashboards | **nein** |
 | `puderbot.db` (auch mit `-wal`, `-shm`) | Statistik und Web-Zugänge | **nein** |
 | `puderbot.log` | Protokoll, enthält Nutzernamen | **nein** |
@@ -181,9 +184,11 @@ Verschiebe oder lösche hier nichts, während der Bot läuft.
 
 **Aktualisieren:** Das Programm sucht beim Start nach neuen Versionen. Gibt es eine, erscheint links oben ein Knopf. Der Bot installiert sie erst, wenn du zustimmst. Deine Daten bleiben erhalten.
 
-**Von 1.0.0 umsteigen:** Diese Version aktualisiert sich nicht selbst. Schließe sie und ersetze die alte EXE einmal von Hand durch die neue. Klicke danach über dem Chat auf **Neu anmelden**.
+**Von 1.0.0, 1.1.0 oder 1.1.1 umsteigen:** Diese Versionen aktualisieren sich nicht selbst. Schließe das Programm und ersetze die alte EXE einmal von Hand durch die neue. Klicke danach über dem Chat auf **Neu anmelden**.
 
-**Auf einen anderen PC umziehen:** Schließe das Programm und kopiere den ganzen Ordner `PuderBot`. Auf dem neuen PC musst du dich bei Twitch neu anmelden, weil die Anmeldungen an dein Windows-Konto gebunden sind.
+**Ältere Version nutzen:** Alle Versionen stehen unter <https://github.com/derpuderbot/PuderBot/releases>. Nimm dafür einen eigenen, leeren Ordner, denn ältere Versionen kennen neuere Einstellungen nicht.
+
+**Auf einen anderen PC umziehen:** Schließe das Programm und kopiere den ganzen Ordner `PuderBot`. Auf dem neuen PC musst du dich bei Twitch und Spotify neu anmelden, weil die Anmeldungen an dein Windows-Konto gebunden sind.
 
 **Entfernen:** Schließe das Programm und lösche den Ordner `PuderBot` sowie die Verknüpfungen. Entferne danach auf Twitch unter **Einstellungen → Verbindungen** den Zugriff und lösche die Anwendung in der Entwicklerkonsole.
 

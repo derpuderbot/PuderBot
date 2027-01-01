@@ -177,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
 <nav><div class="wrap">
   <b><img src="img/logo.webp" alt="">PuderBot</b>
   <a href="#projekt">Projekt</a><a href="#funktionen">Funktionen</a><a href="#demo">Demo</a><a href="#einblick">Einblick</a>
-  <a href="#demnaechst">Demnächst</a><a href="#aufbau">Aufbau</a><a href="#start">Installation</a><a href="#changelog">Changelog</a>
+  <a href="#roadmap">Roadmap</a><a href="#aufbau">Aufbau</a><a href="#start">Installation</a><a href="#changelog">Changelog</a>
   <a class="keep" href="https://discord.gg/7yaEkRby6D" target="_blank" rel="noopener">Discord</a>
   <a class="keep" href="https://github.com/derpuderbot/PuderBot/releases/latest">Download</a>
 </div></nav>
@@ -185,7 +185,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
 <header class="wrap hero">
   <div>
     <h1>Dein Twitch-Chat.<br><span>Alles in einem Fenster.</span></h1>
-    <p class="lead">PuderBot beantwortet Befehle, begrüßt Follower und Abos, hilft beim Moderieren, zeigt Emotes und Statistiken und steuert dein Spotify. Kostenlos.</p>
+    <p class="lead">PuderBot beantwortet Befehle, begrüßt Follower und Abos, hilft beim Moderieren, zeigt Emotes und Statistiken, steuert dein Spotify und nimmt Songwünsche an. Kostenlos.</p>
     <div class="btns">
       <a class="btn main" href="https://github.com/derpuderbot/PuderBot/releases/latest">⬇ Für Windows laden</a>
       <a class="btn" href="#funktionen">Funktionen ansehen</a>
@@ -206,7 +206,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
   <div class="grid idea">
     <article class="card reveal"><div class="icon">🔒</div><h3>Deine Daten bleiben bei dir</h3><p>Einstellungen, Befehle und Statistiken liegen auf deinem PC. Du brauchst kein PuderBot-Konto, nur mit Twitch selbst verbindest du den Bot einmal.</p></article>
     <article class="card reveal"><div class="icon">🧪</div><h3>Noch in der Testphase</h3><p>PuderBot ist nutzbar, aber noch nicht fertig. Einiges wird noch getestet, und es kann mal etwas haken. Jede Rückmeldung hilft.</p></article>
-    <article class="card reveal"><div class="icon">🚀</div><h3>Da kommt noch viel mehr</h3><p>Was du jetzt siehst, ist erst der Anfang. Was schon in Arbeit ist, steht unter <a href="#demnaechst">Demnächst</a>.</p></article>
+    <article class="card reveal"><div class="icon">🚀</div><h3>Da kommt noch viel mehr</h3><p>Was du jetzt siehst, ist erst der Anfang. Was geplant ist, steht unter <a href="#roadmap">Roadmap</a>.</p></article>
     <article class="card reveal"><div class="icon">💬</div><h3>Deine Wünsche zählen</h3><p>Dir fehlt etwas, oder etwas ist umständlich? Schreib es auf dem <a href="https://discord.gg/7yaEkRby6D" target="_blank" rel="noopener">Discord</a>. Umgesetzt wird, was möglich ist und gut passt.</p></article>
   </div>
   <p class="reveal goal"><strong>Das Ziel:</strong> ein Bot, der übersichtlich ist, sich einfach bedienen lässt und sich an deinen Stream anpasst. Daran wird Schritt für Schritt gefeilt, vom Aufbau bis zu den kleinen Details.</p>
@@ -222,6 +222,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <article class="card reveal"><div class="icon">😄</div><h3>Chat mit Emotes</h3><p>Twitch, BetterTTV, 7TV und FrankerFaceZ, auch animiert. Emote-Menü, Abzeichen, eigene Anmeldung und Popout-Fenster.</p></article>
     <article class="card reveal"><div class="icon">📈</div><h3>Statistik</h3><p>Rangliste der Chatter, Verlauf von Followern, Abos und Zuschauern, automatisch erkannte Stream-Sitzungen.</p></article>
     <article class="card reveal"><div class="icon">🎵</div><h3>Spotify</h3><p>!song zeigt den laufenden Titel, !skip, !pause und !play steuern die Desktop-App. Ohne Spotify-Anmeldung.</p></article>
+    <article class="card reveal"><div class="icon">🎧</div><h3>Songwünsche</h3><p>Zuschauer lösen Kanalpunkte ein, der Song landet in deiner Spotify-Warteschlange. Mit Sperrlisten, Höchstlänge und Freigabe. Dafür ist Spotify Premium nötig.</p></article>
     <article class="card reveal"><div class="icon">🔔</div><h3>Alertbox für OBS</h3><p>Eigene GIFs, Videos und Sounds bei Follows, Abos und Raids als Browserquelle, mit Text, Lautstärke und Dauer pro Ereignis.</p></article>
     <article class="card reveal"><div class="icon">💎</div><h3>Bits und Kanalpunkte</h3><p>Der Bot erkennt Bits und eingelöste Belohnungen. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</p></article>
     <article class="card reveal"><div class="icon">🌐</div><h3>Web-Dashboard</h3><p>Von anderen Geräten aus mitschauen und helfen. Rollen und Einzelrechte, ab Werk ausgeschaltet.</p></article>
@@ -281,6 +282,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <button role="tab" aria-selected="false" data-img="befehle" data-text="Befehle anlegen, ändern und per Häkchen schalten">Befehle</button>
     <button role="tab" aria-selected="false" data-img="events" data-text="Begrüßungstexte mit Vorschau und Test im Chat">Events</button>
     <button role="tab" aria-selected="false" data-img="statistik" data-text="Rangliste, Verläufe und vergangene Streams">Statistik</button>
+    <button role="tab" aria-selected="false" data-img="songwuensche" data-text="Songwünsche mit Regeln und Freigabe">Songwünsche</button>
     <button role="tab" aria-selected="false" data-img="fernzugriff" data-text="Wer ins Web-Dashboard darf, bestimmst du">Fernzugriff</button>
     <button role="tab" aria-selected="false" data-img="design" data-text="Farben, Schrift und Aufbau selbst wählen">Design</button>
     <button role="tab" aria-selected="false" data-img="hell" data-text="Auch in Hell">Helles Theme</button>
@@ -313,20 +315,26 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
   </div>
 </div></section>
 
-<section id="demnaechst" class="soon"><div class="wrap">
-  <h2 class="reveal">Demnächst</h2>
-  <p class="reveal">Diese Funktionen kommen erst später und sind <strong>noch nicht</strong> in der aktuellen Download-Version enthalten. Alle Bilder zeigen Beispieldaten. Ein Termin steht nicht fest, Einzelheiten können sich ändern.</p>
+<section id="roadmap" class="soon"><div class="wrap">
+  <h2 class="reveal">Roadmap</h2>
+  <p class="reveal">Das ist <strong>in Planung</strong> und noch nicht in der aktuellen Download-Version enthalten. Alle Bilder zeigen Beispieldaten. Termine stehen nicht fest, Einzelheiten können sich ändern.</p>
   <div class="grid">
-    <article class="card reveal"><span class="badge">Bald</span><div class="icon">🎧</div><h3>Songwünsche</h3><p>Kanalpunkte einlösen und der Song landet in der Spotify-Warteschlange, mit Sperrlisten und Freigabe. Dafür ist Spotify Premium nötig.</p></article>
-    <article class="card reveal"><span class="badge">Bald</span><div class="icon">⏰</div><h3>Automatische Befehle</h3><p>Der Bot schreibt Regeln, Links oder Hinweise von selbst: nach einer bestimmten Zeit, nach einer Anzahl Nachrichten oder beidem. Auf Wunsch nur, wenn du live bist.</p></article>
-    <article class="card reveal"><span class="badge">Bald</span><div class="icon">✉️</div><h3>Mods per Link einladen</h3><p>Rechte anhaken, Link verschicken, fertig. Mods brauchen nur den Browser und legen ihr Passwort selbst fest. Für den Zugriff von unterwegs brauchst nur du Tailscale.</p></article>
-    <article class="card reveal"><span class="badge">Bald</span><div class="icon">🖥️</div><h3>Neues Web-Dashboard</h3><p>Sieht aus wie das Programm, auch am Handy. Mods bearbeiten dort Befehle, Events und Alerts oder geben Songwünsche frei, je nach ihren Rechten.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.7.0</span><div class="icon">🎥</div><h3>Seite „Stream“</h3><p>Livebild, Chat, Titel, Spiel, Werbung und Raid auf einer Seite. Mit Vorlagen für Titel und Spiel und frei einstellbarer Anordnung.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.7.0</span><div class="icon">📊</div><h3>Statistik nach Zeitraum</h3><p>Letzter Stream, 7, 14 oder 30 Tage oder alles, mit einer kurzen Zusammenfassung.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.6.4</span><div class="icon">📥</div><h3>Befehle importieren</h3><p>Vorhandene Befehle von StreamElements, Nightbot und Moobot übernehmen, mit Vorschau vor dem Import.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.6.4</span><div class="icon">😄</div><h3>Emotes nach Streamer</h3><p>Das Emote-Menü sortiert nach Streamern, merkt sich die letzten Emotes und trennt Kanal- und globale Emotes.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.6.4</span><div class="icon">🧩</div><h3>Übersicht anordnen</h3><p>Aktivität und Chat nebeneinander oder übereinander, sofort ohne Neustart.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.6.2</span><div class="icon">🖥️</div><h3>Neues Web-Dashboard</h3><p>Sieht aus wie das Programm, auch am Handy. Mods bearbeiten dort Befehle, Events und Alerts oder geben Songwünsche frei, je nach ihren Rechten.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.6.1</span><div class="icon">✉️</div><h3>Mods per Link einladen</h3><p>Rechte anhaken, Link verschicken, fertig. Mods brauchen nur den Browser und legen ihr Passwort selbst fest. Für den Zugriff von unterwegs brauchst nur du Tailscale.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.6.0</span><div class="icon">⏰</div><h3>Automatische Befehle</h3><p>Der Bot schreibt Regeln, Links oder Hinweise von selbst: nach einer bestimmten Zeit, nach einer Anzahl Nachrichten oder beidem. Auf Wunsch nur, wenn du live bist.</p></article>
+    <article class="card reveal"><span class="badge">Geplant · 1.5.0</span><div class="icon">💜</div><h3>Kanalpunkte zurückgeben</h3><p>Lehnst du einen Songwunsch ab, bekommt der Zuschauer seine Punkte zurück. Dazu ein Popup bei neuen Wünschen.</p></article>
   </div>
   <div class="gallery">
-    <figure class="reveal wide"><a href="img/web-uebersicht.webp"><img src="img/web-uebersicht.webp" width="1304" height="823" loading="lazy" alt="Web-Dashboard mit Menü, Zahlen, Aktivität und Live-Chat im Design des Programms"></a><figcaption>Das neue Web-Dashboard im Browser</figcaption></figure>
+    <figure class="reveal wide"><a href="img/roadmap-stream.webp"><img src="img/roadmap-stream.webp" width="1304" height="823" loading="lazy" alt="Seite Stream mit Livebild, Chat, Titel, Spiel, Werbung und Aktivität"></a><figcaption>Die Seite „Stream“ für Streamer</figcaption></figure>
+    <figure class="reveal"><a href="img/roadmap-statistik.webp"><img src="img/roadmap-statistik.webp" width="1304" height="823" loading="lazy" alt="Statistik mit Auswahl des Zeitraums und Zusammenfassung"></a><figcaption>Statistik mit wählbarem Zeitraum</figcaption></figure>
+    <figure class="reveal"><a href="img/web-uebersicht.webp"><img src="img/web-uebersicht.webp" width="1304" height="823" loading="lazy" alt="Web-Dashboard mit Menü, Zahlen, Aktivität und Live-Chat im Design des Programms"></a><figcaption>Das neue Web-Dashboard im Browser</figcaption></figure>
     <figure class="reveal"><a href="img/einladen.webp"><img src="img/einladen.webp" width="1304" height="823" loading="lazy" alt="Seite Fernzugriff mit dem Fenster Mod einladen und den einzelnen Rechten"></a><figcaption>Mods einladen und Rechte einzeln vergeben</figcaption></figure>
     <figure class="reveal"><a href="img/web-befehle.webp"><img src="img/web-befehle.webp" width="1304" height="823" loading="lazy" alt="Befehl im Browser ändern mit Wer darf, Cooldown, Antwort und Automatik"></a><figcaption>Befehle im Browser ändern, auch automatische</figcaption></figure>
-    <figure class="reveal wide"><a href="img/songwuensche.webp"><img src="img/songwuensche.webp" width="1304" height="823" loading="lazy" alt="Seite Songwünsche mit Regeln und Warteliste"></a><figcaption>Songwünsche mit Regeln und Freigabe</figcaption></figure>
   </div>
 </div></section>
 
@@ -357,6 +365,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <li class="reveal">Im Programm unter „Einstellungen“ Kanal und Client-ID eintragen.</li>
     <li class="reveal">Den Anmeldelink aus dem „Protokoll“ bestätigen. Fertig.</li>
   </ol>
+  <p class="reveal" style="margin-top:20px">Ausführlich: <a href="https://github.com/derpuderbot/PuderBot/blob/main/INSTALLATION.md">Schritt-für-Schritt-Anleitung</a> · <a href="https://github.com/derpuderbot/PuderBot/blob/main/SPOTIFY.md">Spotify und Songwünsche einrichten</a> · <a href="https://github.com/derpuderbot/PuderBot/releases">Alle Versionen</a></p>
   <div style="margin-top:28px">
     <details class="reveal"><summary>Windows warnt: „Der Computer wurde durch Windows geschützt“</summary><p>Die Datei ist nicht signiert. Über „Weitere Informationen“ und „Trotzdem ausführen“ startest du sie. Lade sie nur von der Release-Seite dieses Projekts.</p></details>
     <details class="reveal"><summary>Brauche ich ein zweites Twitch-Konto?</summary><p>Nein. Der Bot kann mit deinem eigenen Account schreiben. Ein eigener Bot-Account ist möglich und besser erkennbar.</p></details>
@@ -379,21 +388,30 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
   <div class="log reveal">
     <h3>Aktueller Download</h3>
     <div class="list">
-      <details><summary><b>1.3.0</b><span>Alertbox für OBS, Bits und Kanalpunkte</span></summary><div>
+      <details><summary><b>1.4.0</b><span>Songwünsche per Kanalpunkte</span></summary><div>
       <h3>Neu</h3>
-      <ul><li>Alertbox als Browserquelle für OBS: Bild, GIF oder Video, Ton, Lautstärke, Dauer und Text je Ereignis, mit Testknopf.</li><li>Der Bot erkennt Bits und Kanalpunkte. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</li><li>Chatnachrichten zu Bits und Kanalpunkten (ab Werk aus).</li></ul>
+      <ul><li>Songwünsche per Kanalpunkte: Titel und Interpret oder Spotify-Link, der Song landet in der Spotify-Warteschlange. Dafür ist Spotify Premium nötig.</li><li>Regeln: Explicit sperren, maximale Länge, gesperrte Wörter und Künstler, Sperre gegen Wiederholungen, auf Wunsch erst nach Freigabe.</li></ul>
+      <p><a href="https://github.com/derpuderbot/PuderBot/releases/latest">⬇ Version 1.4.0 herunterladen</a></p>
       </div></details>
     </div>
-    <h3>Kommende Versionen <small>noch nicht zum Herunterladen</small></h3>
+    <h3>In Planung <small>noch nicht zum Herunterladen</small></h3>
     <div class="list">
+      <details><summary><b>1.7.0</b><span>Seite „Stream“ und Statistik nach Zeitraum</span></summary><div>
+      <h3>Geplant</h3>
+      <ul><li>Seite „Stream“ für den Streamer: Livebild, Chat, Titel, Spiel, Vorlagen, Werbung, Clip, Markierung und Raid.</li><li>Bereiche der Seite frei anordnen und ausblenden, auf Wunsch mit Aktivität.</li><li>Eine Anmeldung reicht: Die des Streamers gilt auch für den Chat im Programm.</li><li>Statistik für den letzten Stream, 7, 14 oder 30 Tage oder alles.</li></ul>
+      </div></details>
+      <details><summary><b>1.6.4</b><span>Befehls-Import, Emotes nach Streamer</span></summary><div>
+      <h3>Geplant</h3>
+      <ul><li>Befehle von StreamElements, Nightbot und Moobot importieren, mit Vorschau und Sicherung.</li><li>Emote-Menü nach Streamern sortiert, mit den zuletzt benutzten Emotes und Kategorien für BetterTTV, 7TV und FFZ.</li><li>Übersicht: Aktivität und Chat frei anordnen.</li><li>Alerts: feinerer Lautstärkeregler.</li><li>Verbesserungen bei Sicherheit und Stabilität.</li></ul>
+      </div></details>
       <details><summary><b>1.6.3</b><span>Befehle im Web vollständig bearbeiten</span></summary><div>
-      <h3>Neu</h3>
+      <h3>Geplant</h3>
       <ul><li>Web-Dashboard: „Wer darf“, Cooldown und „Automatisch“ stehen jetzt bei jedem Befehl.</li><li>„Wer darf“ lässt sich direkt in der Liste ändern.</li><li>„Ändern“ und „+ Neuer Befehl“ öffnen ein Fenster wie im Programm, auch mit mehreren Antwortvarianten.</li></ul>
       <h3>Gut zu wissen</h3>
       <ul><li>Ändern können das nur Personen mit dem Recht „Befehle anlegen, ändern, löschen“. Die Vorlage „Moderator“ enthält es nicht.</li></ul>
       </div></details>
       <details><summary><b>1.6.2</b><span>Rechte einzeln vergeben, neues Web-Dashboard</span></summary><div>
-      <h3>Neu</h3>
+      <h3>Geplant</h3>
       <ul><li>Rechte lassen sich schon beim Einladen einzeln anhaken, sortiert nach Bereichen.</li><li>Alerts im Web: an/aus, testen sowie Text, Dauer, Lautstärke und Mindestmenge ändern. Bilder und Töne bleiben dem Programm vorbehalten.</li><li>Songwünsche im Web annehmen oder ablehnen. Eine Zahl im Menü zeigt, wie viele warten.</li><li>Drei neue Rechte: „Alerts an/aus und testen“, „Alerts bearbeiten“ und „Songwünsche annehmen/ablehnen“.</li></ul>
       <h3>Geändert</h3>
       <ul><li>Das Web-Dashboard sieht aus wie das Programm und übernimmt Farben, Schrift und Karten aus „Design“. Am Handy wird das Menü zur Leiste oben.</li><li>Im Web sind nur noch die Seiten sichtbar, für die jemand Rechte hat.</li></ul>
@@ -401,19 +419,19 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
       <ul><li>Bestehende Benutzer behalten ihre Rechte. Nur wer schon alle hatte, bekommt die neuen automatisch dazu.</li></ul>
       </div></details>
       <details><summary><b>1.6.1</b><span>Zugriff von unterwegs, Mods per Link einladen</span></summary><div>
-      <h3>Neu</h3>
+      <h3>Geplant</h3>
       <ul><li>Fernzugriff mit einer einfachen Auswahl: Aus, Nur dieser PC, Heimnetz oder Von unterwegs.</li><li>„Von unterwegs“ richtet die öffentliche Adresse über Tailscale Funnel selbst ein. Mods brauchen nur den Browser.</li><li>Adresse als QR-Code oder Link zum Kopieren.</li><li>Mods per Link einladen. Der Link gilt einmal und 24 Stunden, das Passwort legt die Person selbst fest.</li></ul>
       <h3>Sicherheit</h3>
       <ul><li>Neue Passwörter brauchen mindestens 12 statt 10 Zeichen. Ältere, kürzere werden nach der nächsten Anmeldung in der Liste markiert.</li><li>Der öffentliche Zugang schließt sich mit dem Programm, auch nach einem Absturz.</li><li>Die Sperre nach Fehlversuchen zählt IPv6-Anschlüsse als Ganzes.</li></ul>
       </div></details>
       <details><summary><b>1.6.0</b><span>Automatische Befehle im Programm einstellen</span></summary><div>
-      <h3>Neu</h3>
+      <h3>Geplant</h3>
       <ul><li>Automatische Befehle lassen sich direkt beim Befehl im Programm einstellen. Vorher ging das nur von Hand in der <code>config.json</code>.</li><li>Minuten und Chatnachrichten lassen sich kombinieren: Dann muss beides erreicht sein.</li><li>Auf Wunsch schreibt der Bot nur, wenn der Stream live ist.</li><li>Die Befehlsliste zeigt in der Spalte „Automatisch“, was eingestellt ist.</li></ul>
       <h3>Geändert</h3>
       <ul><li>Regeln aus der früheren Liste <code>auto_commands</code> werden beim Start in die Befehle übernommen.</li></ul>
       </div></details>
       <details><summary><b>1.5.0</b><span>Punkte-Rückgabe und Popup bei Songwünschen</span></summary><div>
-      <h3>Neu</h3>
+      <h3>Geplant</h3>
       <ul><li>Abgelehnte Songwünsche: Die Kanalpunkte werden zurückgegeben, angenommene Wünsche als erledigt markiert. Das geht nur bei Belohnungen, die der Bot selbst angelegt hat.</li><li>Knopf „Belohnung auf Twitch anlegen“ mit Preis in Kanalpunkten.</li><li>Popup bei neuen Songwünschen, auf Wunsch mit Ton, mit Knöpfen zum Freigeben und Ablehnen.</li></ul>
       <h3>Geändert</h3>
       <ul><li>Follower, Abos, Zuschauer und Stream-Sitzungen kommen nur noch über die Anmeldung des Streamers.</li></ul>
@@ -425,33 +443,38 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
       <ul><li>Die Spotify-Anmeldung klappt auch auf Windows-Systemen, denen Stammzertifikate fehlen.</li><li>Das Ergebnis der Spotify-Anmeldung steht im Protokoll.</li></ul>
       </div></details>
       <details><summary><b>1.4.1</b><span>Bits und Kanalpunkte im Live-Chat</span></summary><div>
-      <h3>Neu</h3>
+      <h3>Geplant</h3>
       <ul><li>Eingelöste Kanalpunkte und Bits erscheinen als Hinweis im Live-Chat des Programms.</li><li>Meldung, wenn für Kanalpunkte die Anmeldung des Streamers fehlt.</li></ul>
       </div></details>
-      <details><summary><b>1.4.0</b><span>Songwünsche per Kanalpunkte</span></summary><div>
-      <h3>Neu</h3>
-      <ul><li>Songwünsche per Kanalpunkte: Titel und Interpret oder Spotify-Link, der Song landet in der Spotify-Warteschlange. Dafür ist Spotify Premium nötig.</li><li>Regeln: Explicit sperren, maximale Länge, gesperrte Wörter und Künstler, Sperre gegen Wiederholungen, auf Wunsch erst nach Freigabe.</li></ul>
-      </div></details>
     </div>
-    <h3>Ältere Versionen <small>alles davon steckt auch in 1.3.0</small></h3>
+    <h3>Ältere Versionen <small>alles davon steckt auch in 1.4.0</small></h3>
     <div class="list">
+      <details><summary><b>1.3.0</b><span>Alertbox für OBS, Bits und Kanalpunkte</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Alertbox als Browserquelle für OBS: Bild, GIF oder Video, Ton, Lautstärke, Dauer und Text je Ereignis, mit Testknopf.</li><li>Der Bot erkennt Bits und Kanalpunkte. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</li><li>Chatnachrichten zu Bits und Kanalpunkten (ab Werk aus).</li></ul>
+      <p><a href="https://github.com/derpuderbot/PuderBot/releases/tag/v1.3.0">⬇ Version 1.3.0 herunterladen</a></p>
+      </div></details>
       <details><summary><b>1.2.0</b><span>Programm aktualisiert sich selbst</span></summary><div>
       <h3>Neu</h3>
       <ul><li>Das Programm sucht beim Start nach neuen Versionen. Installiert wird erst nach Bestätigung und nur bei passender Prüfsumme.</li></ul>
+      <p><a href="https://github.com/derpuderbot/PuderBot/releases/tag/v1.2.0">⬇ Version 1.2.0 herunterladen</a></p>
       </div></details>
       <details><summary><b>1.1.1</b><span>Versionsnummer wird angezeigt</span></summary><div>
       <h3>Neu</h3>
       <ul><li>Die Versionsnummer steht automatisch in der Titelleiste und in der Seitenleiste.</li></ul>
+      <p><a href="https://github.com/derpuderbot/PuderBot/releases/tag/v1.1.1">⬇ Version 1.1.1 herunterladen</a></p>
       </div></details>
       <details><summary><b>1.1.0</b><span>Mod-Befehle, AutoMod, Emote-Menü, Popout-Chat</span></summary><div>
       <h3>Neu</h3>
       <ul><li>Chat-Befehle wie <code>/ban</code>, <code>/timeout</code>, <code>/mod</code>, <code>/vip</code>, <code>/slow</code> und <code>/raid</code> (Liste mit <code>/help</code>).</li><li>AutoMod-Nachrichten im Chat erlauben oder ablehnen.</li><li>Symbole zum Löschen, für Timeout und Bann vor jeder Nachricht.</li><li>Modaktionen in der Übersicht.</li><li>Emote-Menü mit Reitern für Twitch, BetterTTV, 7TV und FrankerFaceZ.</li><li>Chat als Popout-Fenster.</li><li>Zuschauer-Karte in der Übersicht, ausblendbar.</li></ul>
       <h3>Geändert</h3>
       <ul><li>Gelöschte Nachrichten bleiben durchgestrichen stehen.</li></ul>
+      <p><a href="https://github.com/derpuderbot/PuderBot/releases/tag/v1.1.0">⬇ Version 1.1.0 herunterladen</a></p>
       </div></details>
       <details><summary><b>1.0.0</b><span>Erste veröffentlichte Version</span></summary><div>
       <p>Erste veröffentlichte Version:</p>
       <ul><li>Befehle und Events</li><li>Chat mit Emotes von Twitch, BetterTTV, 7TV und FrankerFaceZ, eigene Chat-Anmeldung</li><li>Moderation</li><li>Spotify-Steuerung</li><li>Statistik und Stream-Sitzungen</li><li>Web-Dashboard mit Rollen (ab Werk aus)</li><li>Themes und Layout</li></ul>
+      <p><a href="https://github.com/derpuderbot/PuderBot/releases/tag/v1.0.0">⬇ Version 1.0.0 herunterladen</a></p>
       </div></details>
     </div>
   </div>
