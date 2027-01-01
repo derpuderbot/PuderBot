@@ -33,6 +33,8 @@ Alle Versionen stehen im [Changelog](https://derpuderbot.github.io/PuderBot/#cha
 
 ## Installation
 
+Kurzfassung. Ausführlich mit Ordnerstruktur und Problemlösungen: **[Schritt-für-Schritt-Anleitung](INSTALLATION.md)**
+
 1. [`PuderBotGUI.exe`](https://github.com/derpuderbot/PuderBot/releases/latest) laden und in einen eigenen Ordner legen, nicht nach `C:\Programme` (Windows 10 oder 11, 64 Bit).
 2. Starten. Die Datei ist nicht signiert, Windows warnt eventuell: „Weitere Informationen“ → „Trotzdem ausführen“.
 3. Auf [dev.twitch.tv](https://dev.twitch.tv/console/apps) eine Anwendung registrieren: Weiterleitungs-URL `http://localhost`, Kategorie „Chat Bot“, Client-Typ **Public**. Die Client-ID kopieren.
