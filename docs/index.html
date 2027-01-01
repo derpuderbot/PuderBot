@@ -94,6 +94,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin-top:8px}
 .soon .card{border-style:dashed}
+@media(min-width:861px){.soon .grid{grid-template-columns:repeat(3,1fr)}}
 .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--pink));margin-bottom:12px}
 .stage{margin-top:26px;border:1px dashed var(--line);border-radius:18px;background:#0d0a1f;height:190px;display:grid;place-items:center;overflow:hidden;position:relative}
 .stage small{position:absolute;left:14px;top:10px;color:var(--muted)}
@@ -207,13 +208,19 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
 
 <section id="demnaechst" class="soon"><div class="wrap">
   <h2 class="reveal">Demnächst</h2>
-  <p class="reveal">Diese Funktionen kommen erst später und sind <strong>noch nicht</strong> in der aktuellen Download-Version enthalten. Ein Termin steht nicht fest, Einzelheiten können sich ändern.</p>
+  <p class="reveal">Diese Funktionen kommen erst später und sind <strong>noch nicht</strong> in der aktuellen Download-Version enthalten. Alle Bilder zeigen Beispieldaten. Ein Termin steht nicht fest, Einzelheiten können sich ändern.</p>
   <div class="grid">
     <article class="card reveal"><span class="badge">Bald</span><div class="icon">🔔</div><h3>Alertbox für OBS</h3><p>Eigene GIFs, Videos und Sounds bei Follows, Abos und Raids als Browserquelle, mit Text, Lautstärke und Dauer pro Ereignis.</p></article>
     <article class="card reveal"><span class="badge">Bald</span><div class="icon">💎</div><h3>Bits und Kanalpunkte</h3><p>Der Bot erkennt Bits und eingelöste Belohnungen. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</p></article>
     <article class="card reveal"><span class="badge">Bald</span><div class="icon">🎧</div><h3>Songwünsche</h3><p>Kanalpunkte einlösen und der Song landet in der Spotify-Warteschlange, mit Sperrlisten und Freigabe. Dafür ist Spotify Premium nötig.</p></article>
+    <article class="card reveal"><span class="badge">Bald</span><div class="icon">⏰</div><h3>Automatische Befehle</h3><p>Der Bot schreibt Regeln, Links oder Hinweise von selbst: nach einer bestimmten Zeit, nach einer Anzahl Nachrichten oder beidem. Auf Wunsch nur, wenn du live bist.</p></article>
+    <article class="card reveal"><span class="badge">Bald</span><div class="icon">✉️</div><h3>Mods per Link einladen</h3><p>Rechte anhaken, Link verschicken, fertig. Mods brauchen nur den Browser und legen ihr Passwort selbst fest. Für den Zugriff von unterwegs brauchst nur du Tailscale.</p></article>
+    <article class="card reveal"><span class="badge">Bald</span><div class="icon">🖥️</div><h3>Neues Web-Dashboard</h3><p>Sieht aus wie das Programm, auch am Handy. Mods bearbeiten dort Befehle, Events und Alerts oder geben Songwünsche frei, je nach ihren Rechten.</p></article>
   </div>
   <div class="gallery">
+    <figure class="reveal wide"><a href="img/web-uebersicht.webp"><img src="img/web-uebersicht.webp" width="1304" height="823" loading="lazy" alt="Web-Dashboard mit Menü, Zahlen, Aktivität und Live-Chat im Design des Programms"></a><figcaption>Das neue Web-Dashboard im Browser</figcaption></figure>
+    <figure class="reveal"><a href="img/einladen.webp"><img src="img/einladen.webp" width="1304" height="823" loading="lazy" alt="Seite Fernzugriff mit dem Fenster Mod einladen und den einzelnen Rechten"></a><figcaption>Mods einladen und Rechte einzeln vergeben</figcaption></figure>
+    <figure class="reveal"><a href="img/web-befehle.webp"><img src="img/web-befehle.webp" width="1304" height="823" loading="lazy" alt="Befehl im Browser ändern mit Wer darf, Cooldown, Antwort und Automatik"></a><figcaption>Befehle im Browser ändern, auch automatische</figcaption></figure>
     <figure class="reveal"><a href="img/alertbox.webp"><img src="img/alertbox.webp" width="1304" height="823" loading="lazy" alt="Seite Alerts mit Auswahl von Bild, Sound und Text je Ereignis"></a><figcaption>Alertbox einstellen: Bild, Sound und Text je Ereignis</figcaption></figure>
     <figure class="reveal"><a href="img/songwuensche.webp"><img src="img/songwuensche.webp" width="1304" height="823" loading="lazy" alt="Seite Songwünsche mit Regeln und Warteliste"></a><figcaption>Songwünsche mit Regeln und Freigabe</figcaption></figure>
     <figure class="reveal wide"><a href="img/alert.webp"><img src="img/alert.webp" width="800" height="450" loading="lazy" alt="Beispiel-Alert mit Maskottchen und dem Text Mira folgt jetzt"></a><figcaption>So erscheint ein Alert im Stream (Beispiel)</figcaption></figure>
