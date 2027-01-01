@@ -93,6 +93,25 @@ ol.steps li::before{content:counter(s);position:absolute;left:18px;top:50%;trans
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin-top:8px}
+.log{max-width:860px;margin-top:22px}
+.log>h3{font-size:16px;margin:26px 0 10px}
+.log>h3 small{color:var(--muted);font-weight:400;font-size:13.5px;margin-left:6px}
+.log .list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.log details{background:none;border:0;border-radius:0;margin:0;padding:0}
+.log details+details{border-top:1px solid var(--line)}
+.log summary{display:grid;grid-template-columns:58px 1fr 14px;gap:12px;align-items:baseline;padding:11px 18px;font-weight:400;list-style:none}
+.log summary::-webkit-details-marker{display:none}
+.log summary::after{content:"+";color:var(--muted)}
+.log details[open] summary::after{content:"–"}
+.log summary:hover{background:var(--row)}
+.log summary b{color:var(--cyan)}
+.log details>div{padding:0 18px 14px 88px;font-size:14.5px}
+.log details h3{font-size:14px;margin:8px 0 2px}
+.log details p{margin-top:4px}
+.log ul{padding-left:18px;color:var(--muted)}
+.log li{margin:3px 0}
+.log code{font:13px Consolas,monospace;color:var(--text)}
+@media(max-width:560px){.log summary{grid-template-columns:46px 1fr 14px}.log details>div{padding-left:18px}}
 .soon .card{border-style:dashed}
 @media(min-width:861px){.soon .grid{grid-template-columns:repeat(3,1fr)}}
 .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--pink));margin-bottom:12px}
@@ -123,7 +142,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
 <nav><div class="wrap">
   <b><img src="img/logo.webp" alt="">PuderBot</b>
   <a href="#funktionen">Funktionen</a><a href="#demo">Demo</a><a href="#einblick">Einblick</a>
-  <a href="#demnaechst">Demnächst</a><a href="#aufbau">Aufbau</a><a href="#start">Installation</a>
+  <a href="#demnaechst">Demnächst</a><a href="#aufbau">Aufbau</a><a href="#start">Installation</a><a href="#changelog">Changelog</a>
   <a class="keep" href="https://github.com/derpuderbot/PuderBot/releases/latest">Download</a>
 </div></nav>
 
@@ -261,6 +280,87 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <details class="reveal"><summary>Welche Daten werden gespeichert?</summary><p>Alles bleibt auf deinem PC. Die Statistik speichert von Chattern nur Name und Nachrichtenzahl. Der Aktivitätsverlauf enthält Befehle, Events und Modaktionen, bei Löschungen auch den gelöschten Text.</p></details>
   </div>
   <div class="btns reveal" style="margin-top:28px;justify-content:center"><a class="btn main" href="https://github.com/derpuderbot/PuderBot/releases/latest">⬇ Jetzt herunterladen</a></div>
+</div></section>
+
+<section id="changelog"><div class="wrap">
+  <h2 class="reveal">Changelog</h2>
+  <p class="reveal">Tippe auf eine Version, um Einzelheiten zu sehen.</p>
+  <div class="log reveal">
+    <h3>Aktueller Download</h3>
+    <div class="list">
+      <details><summary><b>1.0.0</b><span>Erste veröffentlichte Version</span></summary><div>
+      <p>Erste veröffentlichte Version:</p>
+      <ul><li>Befehle und Events</li><li>Chat mit Emotes von Twitch, BetterTTV, 7TV und FrankerFaceZ, eigene Chat-Anmeldung</li><li>Moderation</li><li>Spotify-Steuerung</li><li>Statistik und Stream-Sitzungen</li><li>Web-Dashboard mit Rollen (ab Werk aus)</li><li>Themes und Layout</li></ul>
+      </div></details>
+    </div>
+    <h3>Kommende Versionen <small>noch nicht zum Herunterladen</small></h3>
+    <div class="list">
+      <details><summary><b>1.6.3</b><span>Befehle im Web vollständig bearbeiten</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Web-Dashboard: „Wer darf“, Cooldown und „Automatisch“ stehen jetzt bei jedem Befehl.</li><li>„Wer darf“ lässt sich direkt in der Liste ändern.</li><li>„Ändern“ und „+ Neuer Befehl“ öffnen ein Fenster wie im Programm, auch mit mehreren Antwortvarianten.</li></ul>
+      <h3>Gut zu wissen</h3>
+      <ul><li>Ändern können das nur Personen mit dem Recht „Befehle anlegen, ändern, löschen“. Die Vorlage „Moderator“ enthält es nicht.</li></ul>
+      </div></details>
+      <details><summary><b>1.6.2</b><span>Rechte einzeln vergeben, neues Web-Dashboard</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Rechte lassen sich schon beim Einladen einzeln anhaken, sortiert nach Bereichen.</li><li>Alerts im Web: an/aus, testen sowie Text, Dauer, Lautstärke und Mindestmenge ändern. Bilder und Töne bleiben dem Programm vorbehalten.</li><li>Songwünsche im Web annehmen oder ablehnen. Eine Zahl im Menü zeigt, wie viele warten.</li><li>Drei neue Rechte: „Alerts an/aus und testen“, „Alerts bearbeiten“ und „Songwünsche annehmen/ablehnen“.</li></ul>
+      <h3>Geändert</h3>
+      <ul><li>Das Web-Dashboard sieht aus wie das Programm und übernimmt Farben, Schrift und Karten aus „Design“. Am Handy wird das Menü zur Leiste oben.</li><li>Im Web sind nur noch die Seiten sichtbar, für die jemand Rechte hat.</li></ul>
+      <h3>Gut zu wissen</h3>
+      <ul><li>Bestehende Benutzer behalten ihre Rechte. Nur wer schon alle hatte, bekommt die neuen automatisch dazu.</li></ul>
+      </div></details>
+      <details><summary><b>1.6.1</b><span>Zugriff von unterwegs, Mods per Link einladen</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Fernzugriff mit einer einfachen Auswahl: Aus, Nur dieser PC, Heimnetz oder Von unterwegs.</li><li>„Von unterwegs“ richtet die öffentliche Adresse über Tailscale Funnel selbst ein. Mods brauchen nur den Browser.</li><li>Adresse als QR-Code oder Link zum Kopieren.</li><li>Mods per Link einladen. Der Link gilt einmal und 24 Stunden, das Passwort legt die Person selbst fest.</li></ul>
+      <h3>Sicherheit</h3>
+      <ul><li>Neue Passwörter brauchen mindestens 12 statt 10 Zeichen. Ältere, kürzere werden nach der nächsten Anmeldung in der Liste markiert.</li><li>Der öffentliche Zugang schließt sich mit dem Programm, auch nach einem Absturz.</li><li>Die Sperre nach Fehlversuchen zählt IPv6-Anschlüsse als Ganzes.</li></ul>
+      </div></details>
+      <details><summary><b>1.6.0</b><span>Automatische Befehle im Programm einstellen</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Automatische Befehle lassen sich direkt beim Befehl im Programm einstellen. Vorher ging das nur von Hand in der <code>config.json</code>.</li><li>Minuten und Chatnachrichten lassen sich kombinieren: Dann muss beides erreicht sein.</li><li>Auf Wunsch schreibt der Bot nur, wenn der Stream live ist.</li><li>Die Befehlsliste zeigt in der Spalte „Automatisch“, was eingestellt ist.</li></ul>
+      <h3>Geändert</h3>
+      <ul><li>Regeln aus der früheren Liste <code>auto_commands</code> werden beim Start in die Befehle übernommen.</li></ul>
+      </div></details>
+      <details><summary><b>1.5.0</b><span>Punkte-Rückgabe und Popup bei Songwünschen</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Abgelehnte Songwünsche: Die Kanalpunkte werden zurückgegeben, angenommene Wünsche als erledigt markiert. Das geht nur bei Belohnungen, die der Bot selbst angelegt hat.</li><li>Knopf „Belohnung auf Twitch anlegen“ mit Preis in Kanalpunkten.</li><li>Popup bei neuen Songwünschen, auf Wunsch mit Ton, mit Knöpfen zum Freigeben und Ablehnen.</li></ul>
+      <h3>Geändert</h3>
+      <ul><li>Follower, Abos, Zuschauer und Stream-Sitzungen kommen nur noch über die Anmeldung des Streamers.</li></ul>
+      <h3>Gut zu wissen</h3>
+      <ul><li>Für die Punkte-Rückgabe muss sich der Streamer einmal neu anmelden.</li></ul>
+      </div></details>
+      <details><summary><b>1.4.2</b><span>Spotify-Anmeldung repariert</span></summary><div>
+      <h3>Behoben</h3>
+      <ul><li>Die Spotify-Anmeldung klappt auch auf Windows-Systemen, denen Stammzertifikate fehlen.</li><li>Das Ergebnis der Spotify-Anmeldung steht im Protokoll.</li></ul>
+      </div></details>
+      <details><summary><b>1.4.1</b><span>Bits und Kanalpunkte im Live-Chat</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Eingelöste Kanalpunkte und Bits erscheinen als Hinweis im Live-Chat des Programms.</li><li>Meldung, wenn für Kanalpunkte die Anmeldung des Streamers fehlt.</li></ul>
+      </div></details>
+      <details><summary><b>1.4.0</b><span>Songwünsche per Kanalpunkte</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Songwünsche per Kanalpunkte: Titel und Interpret oder Spotify-Link, der Song landet in der Spotify-Warteschlange. Dafür ist Spotify Premium nötig.</li><li>Regeln: Explicit sperren, maximale Länge, gesperrte Wörter und Künstler, Sperre gegen Wiederholungen, auf Wunsch erst nach Freigabe.</li></ul>
+      </div></details>
+      <details><summary><b>1.3.0</b><span>Alertbox für OBS, Bits und Kanalpunkte</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Alertbox als Browserquelle für OBS: Bild, GIF oder Video, Ton, Lautstärke, Dauer und Text je Ereignis, mit Testknopf.</li><li>Der Bot erkennt Bits und Kanalpunkte. Einzelne Belohnungen bekommen eigene Grafik und eigenen Ton.</li><li>Chatnachrichten zu Bits und Kanalpunkten (ab Werk aus).</li></ul>
+      </div></details>
+      <details><summary><b>1.2.0</b><span>Programm aktualisiert sich selbst</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Das Programm sucht beim Start nach neuen Versionen. Installiert wird erst nach Bestätigung und nur bei passender Prüfsumme.</li></ul>
+      </div></details>
+      <details><summary><b>1.1.1</b><span>Versionsnummer wird angezeigt</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Die Versionsnummer steht automatisch in der Titelleiste und in der Seitenleiste.</li></ul>
+      </div></details>
+      <details><summary><b>1.1.0</b><span>Mod-Befehle, AutoMod, Emote-Menü, Popout-Chat</span></summary><div>
+      <h3>Neu</h3>
+      <ul><li>Chat-Befehle wie <code>/ban</code>, <code>/timeout</code>, <code>/mod</code>, <code>/vip</code>, <code>/slow</code> und <code>/raid</code> (Liste mit <code>/help</code>).</li><li>AutoMod-Nachrichten im Chat erlauben oder ablehnen.</li><li>Symbole zum Löschen, für Timeout und Bann vor jeder Nachricht.</li><li>Modaktionen in der Übersicht.</li><li>Emote-Menü mit Reitern für Twitch, BetterTTV, 7TV und FrankerFaceZ.</li><li>Chat als Popout-Fenster.</li><li>Zuschauer-Karte in der Übersicht, ausblendbar.</li></ul>
+      <h3>Geändert</h3>
+      <ul><li>Gelöschte Nachrichten bleiben durchgestrichen stehen.</li></ul>
+      </div></details>
+    </div>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
