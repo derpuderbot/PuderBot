@@ -58,15 +58,42 @@ h2+p{color:var(--muted);margin-bottom:34px;max-width:70ch}
 .card p{color:var(--muted);font-size:14.5px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .demo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
-#chat{height:340px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;font-size:15px}
-#chat div{animation:in .4s both}
+.demo>.panel{min-width:0}
+.demoChat{display:flex;flex-direction:column;position:relative}
+.demoChat .bar button{margin-left:auto;font:13px "Segoe UI",system-ui,sans-serif;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:3px 10px;cursor:pointer}
+#chat{height:380px;flex:1 1 auto;padding:16px 18px;overflow-y:auto;font-size:15px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#chat>div{animation:in .4s both;margin-bottom:7px;overflow-wrap:anywhere}
 #chat b{margin-right:8px}
 #chat .gone{color:var(--muted);text-decoration:line-through}
+#chat .gone .tool,#chat .gone button{display:none}
+#chat .tool{font:13px "Segoe UI",system-ui,sans-serif;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 3px;margin-right:3px}
+#chat .tool.t{color:var(--yellow)}#chat .tool.b{color:var(--red)}
+#chat .held{border-left:3px solid var(--yellow);padding-left:10px}
+#chat .held button:not(.tool){font:600 13px "Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--row);border:1px solid var(--line);border-radius:8px;padding:2px 10px;margin-left:8px;cursor:pointer}
+#demoAlert{position:absolute;left:0;right:0;top:58px;z-index:2;pointer-events:none;display:grid;place-items:center}
+#demoAlert .toast{background:var(--bg);box-shadow:0 10px 40px rgba(155,77,255,.45);border:1px solid var(--accent);border-radius:16px;padding:10px 26px 14px;font-size:20px;max-width:90%}
+#demoForm{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#demoForm input{flex:1;min-width:0}
+#demoForm input,#ownForm input,#ownForm textarea{font:15px "Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--row);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+#demoForm button{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--accent);border:0;border-radius:9px;padding:0 18px;cursor:pointer}
+.demoTabs{flex-wrap:wrap;gap:6px}
+.demoTabs button{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--muted);background:none;border:0;border-radius:9px;padding:6px 12px;cursor:pointer}
+.demoTabs button[aria-selected=true]{background:var(--accent);color:var(--text)}
+[role=tabpanel] h3{font-size:15px;padding:16px 18px 0;color:var(--cyan)}
+[role=tabpanel] h3+.hint{padding:6px 18px 0}
+#ownForm{padding:16px 18px 0;display:grid;gap:12px}
+#ownForm label{display:grid;gap:5px;font-weight:600;font-size:14px}
+#ownForm textarea{resize:vertical;width:100%}
+#ownForm .cmds,#ownForm .hint{padding:0}
+#ownForm .btn{justify-self:start;cursor:pointer;font-size:15px}
+.cmds:empty{display:none}
+@media(max-width:860px){.demo{gap:12px}#chat{height:230px}#demoAlert .toast{padding:4px 18px 8px;font-size:16px}#demoAlert .toast span{font-size:32px}}
+.demo :focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .bar{padding:12px 18px;border-bottom:1px solid var(--line);font-weight:600;display:flex;align-items:center;gap:10px}
 .live{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,92,122,0);opacity:.6}0%{box-shadow:0 0 0 0 rgba(255,92,122,.7)}}
-.cmds{padding:18px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.cmds{padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .cmds button{font:600 14px Consolas,monospace;background:var(--row);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;transition:background .2s,transform .2s}
 .cmds button:hover{background:var(--accent);transform:scale(1.06)}
 .hint{color:var(--muted);font-size:14px;padding:0 18px 16px}
@@ -204,17 +231,44 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
 </div></section>
 
 <section id="demo"><div class="wrap">
-  <h2 class="reveal">Probier die Befehle aus</h2>
-  <p class="reveal">Eine Nachahmung mit Beispielantworten, hier wird nichts an Twitch gesendet.</p>
+  <h2 class="reveal">Probier ihn aus</h2>
+  <p class="reveal">Schreib selbst in den Chat, moderiere, löse Alerts aus oder bau deinen eigenen Befehl. Das ist eine Nachahmung mit Beispielantworten: Nichts wird an Twitch gesendet oder gespeichert.</p>
   <div class="demo">
-    <div class="panel reveal"><div class="bar"><span class="live"></span> Live-Chat</div><div id="chat" aria-live="polite"></div></div>
-    <div class="panel reveal"><div class="bar">Tippe auf einen Befehl</div>
-      <div class="cmds">
-        <button data-cmd="!song">!song</button><button data-cmd="!death">!death</button><button data-cmd="!boss">!boss</button>
-        <button data-cmd="!so Lisa">!so</button><button data-cmd="!clip">!clip</button><button data-cmd="!skip">!skip</button>
-        <button data-cmd="/slow 10">/slow</button><button data-cmd="/timeout Spammer 10m">/timeout</button><button data-cmd="/vip Max">/vip</button>
-      </div>
-      <p class="hint">Befehle mit ! kann der Chat nutzen (je nach Recht), Befehle mit / nur Streamer und Mods.</p>
+    <div class="panel reveal demoChat"><div class="bar"><span class="live"></span> Live-Chat <button type="button" id="demoReset">Zurücksetzen</button></div>
+      <div id="demoAlert" aria-hidden="true"></div>
+      <div id="chat" aria-live="polite" tabindex="0" aria-label="Nachgestellter Chat"></div>
+      <form id="demoForm"><input id="demoInput" maxlength="200" autocomplete="off" placeholder="Nachricht oder Befehl, z. B. !würfel" aria-label="Nachricht oder Befehl"><button>Senden</button></form></div>
+    <div class="panel reveal"><div class="bar demoTabs" role="tablist" aria-label="Bereiche der Demo">
+        <button type="button" role="tab" aria-selected="true" aria-controls="demo-cmd" data-demo="cmd">Befehle</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="demo-mod" data-demo="mod">Moderation</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="demo-ev" data-demo="ev">Events &amp; Alerts</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="demo-own" data-demo="own">Eigener Befehl</button></div>
+      <div id="demo-cmd" role="tabpanel">
+        <h3>Spaß und Infos</h3>
+        <div class="cmds"><button data-cmd="!hallo">!hallo</button><button data-cmd="!würfel">!würfel</button><button data-cmd="!orakel Gewinne ich heute?">!orakel</button><button data-cmd="!hug Lisa">!hug</button><button data-cmd="!death">!death</button><button data-cmd="!boss">!boss</button><button data-cmd="!so Lisa">!so</button><button data-cmd="!clip">!clip</button></div>
+        <h3>Spotify</h3>
+        <div class="cmds"><button data-cmd="!song">!song</button><button data-cmd="!skip">!skip</button><button data-cmd="!prev">!prev</button><button data-cmd="!pause">!pause</button><button data-cmd="!play">!play</button></div>
+        <p class="hint">Alle Texte und Namen kannst du im Programm ändern. Wer welchen Befehl nutzen darf, legst du selbst fest.</p></div>
+      <div id="demo-mod" role="tabpanel" hidden>
+        <h3>Per Klick</h3>
+        <p class="hint">Vor jeder Nachricht im Chat stehen Symbole: ✕ löscht, ⏱ gibt 10 Minuten Timeout, ⊘ bannt.</p>
+        <div class="cmds"><button data-act="spam">Spam schicken</button><button data-act="automod">AutoMod-Nachricht</button></div>
+        <h3>Per Befehl</h3>
+        <div class="cmds"><button data-cmd="/timeout Spammer 10m">/timeout</button><button data-cmd="/ban Spammer">/ban</button><button data-cmd="/unban Spammer">/unban</button><button data-cmd="/slow 10">/slow</button><button data-cmd="/emoteonly">/emoteonly</button><button data-cmd="/vip Max">/vip</button><button data-cmd="/clear">/clear</button><button data-cmd="/help">/help</button></div>
+        <p class="hint">Befehle mit / sind für Streamer und Mods.</p></div>
+      <div id="demo-ev" role="tabpanel" hidden>
+        <h3>Ereignis auslösen</h3>
+        <div class="cmds"><button data-ev="follow">💜 Follow</button><button data-ev="sub">⭐ Abo</button><button data-ev="resub">🎉 Abo verlängert</button><button data-ev="gift">🎁 Abos verschenkt</button><button data-ev="raid">🚀 Raid</button><button data-ev="bits">💎 Bits</button><button data-ev="reward">💧 Kanalpunkte</button></div>
+        <p class="hint">Oben im Chat siehst du den Alert, wie er in OBS erscheinen könnte. Mehrere laufen nacheinander. Bild, Ton, Dauer und Text stellst du im Programm je Ereignis ein.</p></div>
+      <div id="demo-own" role="tabpanel" hidden>
+        <form id="ownForm">
+          <label>Name<input id="ownName" maxlength="31" value="!kekse" autocomplete="off"></label>
+          <label>Antwort<textarea id="ownText" rows="3" maxlength="300">{user} schenkt {touser} {random:2-9} Kekse. {pick:Lecker!|Krümel überall!|Nom nom!}</textarea></label>
+          <div class="cmds vars"><button type="button" data-var="{user}">{user}</button><button type="button" data-var="{touser}">{touser}</button><button type="button" data-var="{args}">{args}</button><button type="button" data-var="{count}">{count}</button><button type="button" data-var="{random:1-100}">{random}</button><button type="button" data-var="{pick:A|B|C}">{pick}</button><button type="button" data-var="{time}">{time}</button><button type="button" data-var="{weekday}">{weekday}</button></div>
+          <p class="hint" id="ownHint" role="status">Tippe auf eine Variable, um sie einzufügen.</p>
+          <button class="btn main">Anlegen und testen</button>
+        </form>
+        <div class="cmds" id="ownList"></div></div>
     </div>
   </div>
 </div></section>
@@ -445,7 +499,7 @@ function scrolled() {
 addEventListener("scroll", scrolled, { passive: true }); scrolled();
 
 // Bilder-Reiter, mit automatischem Weiterschalten bis zum ersten Klick
-const tabs = $$('[role="tab"]');
+const tabs = $$('.tabs [role="tab"]');
 let auto = 0, index = 0;
 function show(i) {
   index = i;
@@ -460,42 +514,179 @@ if (!still) auto = setInterval(() => show((index + 1) % tabs.length), 5000);
 
 // Nachgestellter Chat (nur textContent, nichts verlaesst die Seite)
 const colors = { Lisa: "#ff69b4", Max: "#4ea1ff", Nina: "#3ddc97", Du: "#ffc857", PuderBot: "#2ee6ff", Spammer: "#ff5c7a" };
-let deaths = 36, wins = 13;
+const BOT = "PuderBot", pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+const songs = ["Beispielband – Nachtfahrt", "Demo Orchester – Sternenstaub", "Die Musterlinder – Sommerregen"];
+const builtin = {        // Text wie im Programm, {count} zaehlt mit
+  "!hallo": "Hallo {user}, schön, dass du da bist! 💜", "!würfel": "{user} würfelt eine {random:1-6}. 🎲",
+  "!orakel": "🔮 {pick:Ja, ganz sicher!|Nein, leider nicht.|Frag später nochmal.|Die Sterne sagen vielleicht.}",
+  "!hug": "{user} umarmt {touser}! 🤗", "!death": "💀 Tod Nr. {count}! {pick:Der Boss schuldet dir langsam Miete.|Das war der Lag, ganz klar.|Aller guten Dinge sind {count}.}",
+  "!boss": "Der Boss hat schon {count} mal gewonnen.", "!so": "Schaut bei {touser} vorbei: https://twitch.tv/{touser} 💜"
+};
+let own, counts, banned, song, playing, step = 0, idle = 0, waiting = [], showing = false, timers = new Set();
+const later = (run, ms) => { const id = setTimeout(() => { timers.delete(id); run(); }, ms); timers.add(id); };
+
+function strike(test) { $$("#chat > div").forEach((d) => { if (test(d)) d.classList.add("gone"); }); }
+function tool(label, title, cls, run) {
+  const button = document.createElement("button");
+  button.type = "button"; button.className = "tool " + cls; button.textContent = label; button.title = title;
+  button.setAttribute("aria-label", title); button.addEventListener("click", () => { stopIdle(); run(); });
+  return button;
+}
 function say(name, text) {
-  const line = document.createElement("div"), who = document.createElement("b");
+  const line = document.createElement("div"), who = document.createElement("b"), box = $("#chat");
+  line.dataset.user = name;
   who.textContent = name; who.style.color = colors[name] || "#c77dff";
-  line.append(who, text); $("#chat").append(line);
-  while ($("#chat").childElementCount > 9) $("#chat").firstChild.remove();
+  if (name !== BOT && name !== "Du") line.append(
+    tool("✕", `Nachricht von ${name} löschen`, "", () => line.classList.add("gone")),
+    tool("⏱", `${name}: 10 Minuten Timeout`, "t", () => answer(`/timeout ${name} 10m`)),
+    tool("⊘", `${name} bannen`, "b", () => answer(`/ban ${name}`)));
+  line.append(who, text); box.append(line);
+  while (box.childElementCount > 40) box.firstChild.remove();
+  box.scrollTop = box.scrollHeight;
   return line;
 }
-const answers = {
-  "!song": () => "🎵 Gerade läuft: Beispielband – Nachtfahrt",
-  "!death": () => `💀 Tod Nr. ${++deaths}! Der Boss schuldet dir langsam Miete.`,
-  "!boss": () => `Der Boss hat schon ${++wins} mal gewonnen.`,
-  "!so Lisa": () => "Schaut bei Lisa vorbei: https://twitch.tv/Lisa 💜",
-  "!clip": () => "🎬 Clip erstellt: clips.twitch.tv/Beispiel",
-  "!skip": () => "⏭️ Nächster Song",
-  "/slow 10": () => "/slow ausgeführt.",
-  "/timeout Spammer 10m": () => "Spammer: Timeout für 600 s",
-  "/vip Max": () => "/vip Max ausgeführt."
+function fill(text, name, words) {
+  const now = new Date(), args = words.join(" ");
+  const values = { user: "Du", touser: (words[0] || "Du").replace(/^@/, ""), args, arg1: words[0] || "", arg2: words[1] || "", arg3: words[2] || "",
+    count: counts[name], channel: "beispielkanal", bot: BOT, time: now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }),
+    date: now.toLocaleDateString("de-DE"), weekday: now.toLocaleDateString("de-DE", { weekday: "long" }) };
+  return text.replace(/\{pick:((?:[^{}]|\{[^{}]*\})*)\}/g, (_, list) => pickOne(list.split("|")).trim())
+    .replace(/\{random:(\d{1,9})-(\d{1,9})\}/g, (_, a, b) => { const low = Math.min(a, b), high = Math.max(a, b); return low + Math.floor(Math.random() * (high - low + 1)); })
+    .replace(/\{(\w+)\}/g, (all, key) => Object.hasOwn(values, key) ? values[key] : all);
+}
+function moderate(command, words) {
+  const name = (words[0] || "").replace(/^@/, "");
+  const from = (d) => d.dataset.user.toLowerCase() === name.toLowerCase();
+  if (command === "/help") return "/ban /unban /timeout /delete /clear · /mod /vip · /slow /followers /subscribers /emoteonly · /announce /shoutout /raid und mehr";
+  if (command === "/clear") { strike(() => true); return "Der Chat wurde geleert. Gelöschtes bleibt für dich durchgestrichen stehen."; }
+  if (["/timeout", "/ban", "/unban", "/vip", "/unvip", "/mod", "/unmod"].includes(command)) {
+    if (!name) return `So geht es: ${command} name`;
+    if (command === "/timeout") {
+      const match = /^(\d{1,6})([smhd]?)$/.exec(words[1] || "10m");
+      strike(from);
+      return `${name}: Timeout für ${match ? match[1] * ({ m: 60, h: 3600, d: 86400 }[match[2]] || 1) : 600} s`;
+    }
+    if (command === "/ban") { banned.add(name.toLowerCase()); strike(from); return `${name} ist gebannt und schreibt hier nicht mehr.`; }
+    if (command === "/unban") { banned.delete(name.toLowerCase()); return `${name} darf wieder schreiben.`; }
+    return `${command} ${name} ausgeführt.`;
+  }
+  if (["/slow", "/slowoff", "/emoteonly", "/emoteonlyoff", "/followers", "/followersoff", "/subscribers", "/subscribersoff", "/announce", "/shoutout", "/raid"].includes(command))
+    return `${command} ausgeführt.`;
+  return "Diesen Befehl kennt die Demo nicht. /help zeigt einige.";
+}
+function respond(text) {
+  const [first, ...words] = text.split(/\s+/), name = first.toLowerCase();
+  if (name.startsWith("/")) return moderate(name, words);
+  if (!name.startsWith("!")) return "";
+  const template = own.get(name) || (Object.hasOwn(builtin, name) ? builtin[name] : "");
+  if (template) { counts[name] = (counts[name] || 0) + 1; return fill(template, name, words); }
+  if (name === "!clip") return "🎬 Clip erstellt: clips.twitch.tv/Beispiel";
+  if (name === "!song") return playing ? `🎵 Gerade läuft: ${songs[song]}` : "Gerade läuft nichts auf Spotify.";
+  if (name === "!skip" || name === "!prev") { song = (song + (name === "!skip" ? 1 : songs.length - 1)) % songs.length; playing = true; return `${name === "!skip" ? "⏭️ Nächster" : "⏮️ Vorheriger"} Song: ${songs[song]}`; }
+  if (name === "!pause" || name === "!play") { playing = name === "!play"; return playing ? "▶️ Spotify läuft weiter" : "⏸️ Spotify pausiert"; }
+  return "";        // unbekannte Befehle ignoriert der Bot
+}
+function answer(text) { const reply = respond(text); if (reply) say(BOT, reply); }
+function send(text) { stopIdle(); say("Du", text); later(() => answer(text), 450); }
+
+// Ereignisse: Nachricht im Chat und Alert, nacheinander
+const names = ["Mira", "Ben", "Kim", "Jule", "Tom"], amount = (low, high) => low + Math.floor(Math.random() * (high - low + 1));
+const happenings = {
+  follow: (n) => ["💜", `${n} folgt jetzt!`, `Willkommen in der Familie, ${n}! 💜`],
+  sub: (n) => ["⭐", `${n} hat abonniert!`, `${n} hat abonniert (Tier 1)! Danke dir! 💜`],
+  resub: (n) => { const m = amount(2, 36); return ["🎉", `${n} ist seit ${m} Monaten dabei!`, `${n} ist seit ${m} Monaten dabei! 💜`]; },
+  gift: (n) => { const g = pickOne([5, 10, 20]); return ["🎁", `${n} verschenkt ${g} Abos!`, `Wow, ${n} verschenkt ${g} Abos! 🎁`]; },
+  raid: (n) => { const v = amount(5, 120); return ["🚀", `${n} raidet mit ${v} Leuten!`, `Willkommen, ${n} und ${v} Raider! https://twitch.tv/${n}`]; },
+  bits: (n) => ["💎", `${n} spendet ${pickOne([100, 500, 1000])} Bits!`, ""],
+  reward: (n) => ["💧", `${n} löst Trink Wasser ein!`, ""]
 };
-$$("[data-cmd]").forEach((button) => button.addEventListener("click", () => {
-  const cmd = button.dataset.cmd;
+function popup(icon, text) {
+  const node = document.createElement("div"), symbol = document.createElement("span");
+  node.className = "toast"; symbol.textContent = icon; node.append(symbol, text);
+  return node;
+}
+function playAlerts() {
+  if (showing || !waiting.length) return;
+  showing = true;
+  $("#demoAlert").replaceChildren(popup(...waiting.shift()));
+  later(() => { $("#demoAlert").replaceChildren(); showing = false; playAlerts(); }, 2600);
+}
+function happen(kind) {
+  const [icon, text, chat] = happenings[kind](pickOne(names));
   stopIdle();
-  say("Du", cmd);
-  setTimeout(() => {
-    if (cmd.startsWith("/timeout")) $$("#chat div").forEach((d) => { if (d.firstChild.textContent === "Spammer") d.classList.add("gone"); });
-    say("PuderBot", answers[cmd]());
-  }, 450);
+  if (waiting.length < 10) waiting.push([icon, text]);
+  playAlerts();
+  if (chat) later(() => say(BOT, chat), 500);
+}
+function autoMod() {
+  stopIdle();
+  const line = say("Spammer", "Kauft jetzt billige Viewer auf b1ll1g punkt beispiel!!!"), buttons = [];
+  const note = document.createElement("small");
+  line.classList.add("held"); note.textContent = " ⚠ von AutoMod zurückgehalten";
+  const decide = (label, run) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    b.addEventListener("click", () => { buttons.forEach((x) => x.remove()); line.classList.remove("held"); run(); }); buttons.push(b); return b; };
+  line.append(note, decide("✔ Erlauben", () => { note.textContent = " (freigegeben)"; }),
+    decide("✖ Ablehnen", () => { note.textContent = " (abgelehnt)"; line.classList.add("gone"); }));
+  $("#chat").scrollTop = $("#chat").scrollHeight;
+}
+
+// Eigene Befehle, nur bis zum Neuladen der Seite
+function showOwn() {
+  $("#ownList").replaceChildren(...[...own.keys()].map((name) => {
+    const button = document.createElement("button");
+    button.type = "button"; button.textContent = name; button.addEventListener("click", () => send(name + " Lisa"));
+    return button;
+  }));
+}
+$("#ownForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = "!" + $("#ownName").value.trim().replace(/^!/, "").toLowerCase(), text = $("#ownText").value.trim();
+  const hint = (message) => { $("#ownHint").textContent = message; };
+  if (!/^![\p{L}\p{N}_]{1,30}$/u.test(name)) return hint("Name: nach dem ! nur Buchstaben, Zahlen und _.");
+  if (!text) return hint("Bitte eine Antwort eintragen.");
+  if (["!clip", "!song", "!skip", "!prev", "!pause", "!play"].includes(name) || Object.hasOwn(builtin, name)) return hint("Diesen Befehl gibt es schon. Nimm einen anderen Namen.");
+  if (!own.has(name) && own.size >= 8) return hint("Mehr als acht Befehle gibt es nur im echten Programm. 😉");
+  own.set(name, text); counts[name] = 0;
+  hint(`${name} ist angelegt. Schreib ihn in den Chat oder tippe unten darauf.`);
+  showOwn(); send(name + " Lisa");
+});
+$$("[data-var]").forEach((button) => button.addEventListener("click", () => {
+  const field = $("#ownText"); field.focus();
+  field.setRangeText(button.dataset.var, field.selectionStart, field.selectionEnd, "end");
 }));
+$$("[data-cmd]").forEach((button) => button.addEventListener("click", () => send(button.dataset.cmd)));
+$$("[data-ev]").forEach((button) => button.addEventListener("click", () => happen(button.dataset.ev)));
+$('[data-act="spam"]').addEventListener("click", () => {
+  stopIdle();
+  if (banned.has("spammer")) say(BOT, "Spammer ist gebannt. Mit /unban Spammer darf er wieder schreiben.");
+  else say("Spammer", pickOne(["Billige Follower kaufen!!!", "KLICK JETZT HIER!!!", "Gratis Skins, nur heute!!!"]));
+});
+$('[data-act="automod"]').addEventListener("click", autoMod);
+$("#demoForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = $("#demoInput").value.trim();
+  if (text) send(text);
+  $("#demoInput").value = "";
+});
+$$("[data-demo]").forEach((tab) => tab.addEventListener("click", () => $$("[data-demo]").forEach((other) => {
+  other.setAttribute("aria-selected", other === tab);
+  $("#demo-" + other.dataset.demo).hidden = other !== tab;
+})));
+
 const script = [["Lisa", "Guten Abend zusammen! 👋"], ["Max", "endlich Boss-Abend"], ["Nina", "!song"],
-  ["PuderBot", "🎵 Gerade läuft: Beispielband – Nachtfahrt"], ["Spammer", "Billige Follower kaufen!!!"],
-  ["PuderBot", "Willkommen in der Familie, Mira! 💜"], ["Lisa", "der Sprung war knapp 😂"]];
-let step = 0, idle = 0;
-const next = () => { say(...script[step++ % script.length]); };
+  [BOT, "🎵 Gerade läuft: Beispielband – Nachtfahrt"], ["Spammer", "Billige Follower kaufen!!!"],
+  [BOT, "Willkommen in der Familie, Mira! 💜"], ["Lisa", "der Sprung war knapp 😂"]];
+const next = () => { const line = script[step++ % script.length]; if (!banned.has(line[0].toLowerCase())) say(...line); };
 const stopIdle = () => clearInterval(idle);
-for (let i = 0; i < 3; i++) next();
-if (!still) idle = setInterval(next, 2200);
+function resetDemo() {
+  stopIdle(); timers.forEach(clearTimeout); timers.clear();
+  own = new Map(); counts = { "!death": 36, "!boss": 13 }; banned = new Set(); song = 0; playing = true; step = 0; waiting = []; showing = false;
+  $("#chat").replaceChildren(); $("#demoAlert").replaceChildren(); showOwn();
+  for (let i = 0; i < 3; i++) next();
+  if (!still) idle = setInterval(() => { if (step < 40) next(); else stopIdle(); }, 2200);
+}
+$("#demoReset").addEventListener("click", resetDemo);
+resetDemo();
 
 // Vorschau der Alerts (nur Darstellung)
 const toasts = [["💜", "Mira folgt jetzt!"], ["🎉", "Ben ist seit 14 Monaten dabei!"], ["💎", "Kim spendet 500 Bits!"],
