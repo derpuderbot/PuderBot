@@ -285,7 +285,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <button role="tab" aria-selected="false" data-img="design" data-text="Farben, Schrift und Aufbau selbst wählen">Design</button>
     <button role="tab" aria-selected="false" data-img="hell" data-text="Auch in Hell">Helles Theme</button>
   </div>
-  <div class="shot reveal" id="shot"><img id="shotImg" src="img/uebersicht.webp" width="1304" height="823" alt="Übersicht: Zahlen, Aktivität und Live-Chat mit AutoMod"></div>
+  <div class="shot reveal" id="shot"><img id="shotImg" src="img/uebersicht.webp" width="1306" height="824" alt="Übersicht: Zahlen, Aktivität und Live-Chat mit AutoMod"></div>
   <p class="caption" id="caption">Übersicht: Zahlen, Aktivität und Live-Chat mit AutoMod</p>
 </div></section>
 
@@ -505,7 +505,7 @@ function show(i) {
   index = i;
   tabs.forEach((t, k) => t.setAttribute("aria-selected", k === i));
   const t = tabs[i], img = new Image();
-  img.id = "shotImg"; img.src = `img/${t.dataset.img}.webp`; img.alt = t.dataset.text; img.width = 1304; img.height = 823;
+  img.id = "shotImg"; img.src = `img/${t.dataset.img}.webp`; img.alt = t.dataset.text; img.width = 1306; img.height = 824;
   $("#shotImg").replaceWith(img);
   $("#caption").textContent = t.dataset.text;
 }
