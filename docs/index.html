@@ -43,6 +43,7 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--cyan),var(--pink),v
 .mascot i{position:absolute;inset:-22px;border-radius:50%;border:2px dashed rgba(46,230,255,.4);animation:spin 30s linear infinite}
 @keyframes float{50%{transform:translateY(-14px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+html,body{overflow-x:clip}
 section{padding:64px 0}
 h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
 h2+p{color:var(--muted);margin-bottom:34px;max-width:70ch}
@@ -93,6 +94,13 @@ ol.steps li::before{content:counter(s);position:absolute;left:18px;top:50%;trans
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin-top:8px}
+@media(min-width:861px){.idea{grid-template-columns:repeat(2,1fr)}}
+.idea a{color:var(--cyan)}
+.goal{margin-top:26px}
+@media(min-width:861px) and (max-width:1000px){nav .wrap{gap:12px}nav a{font-size:13px}}
+.community{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:30px 32px;border:1px solid var(--accent);border-radius:18px;background:linear-gradient(120deg,rgba(155,77,255,.22),rgba(46,230,255,.08)),var(--card)}
+.community>div{flex:1 1 320px}
+.community p{margin-bottom:0}
 .log{max-width:860px;margin-top:22px}
 .log>h3{font-size:16px;margin:26px 0 10px}
 .log>h3 small{color:var(--muted);font-weight:400;font-size:13.5px;margin-left:6px}
@@ -141,8 +149,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
 
 <nav><div class="wrap">
   <b><img src="img/logo.webp" alt="">PuderBot</b>
-  <a href="#funktionen">Funktionen</a><a href="#demo">Demo</a><a href="#einblick">Einblick</a>
+  <a href="#projekt">Projekt</a><a href="#funktionen">Funktionen</a><a href="#demo">Demo</a><a href="#einblick">Einblick</a>
   <a href="#demnaechst">Demnächst</a><a href="#aufbau">Aufbau</a><a href="#start">Installation</a><a href="#changelog">Changelog</a>
+  <a class="keep" href="https://discord.gg/7yaEkRby6D" target="_blank" rel="noopener">Discord</a>
   <a class="keep" href="https://github.com/derpuderbot/PuderBot/releases/latest">Download</a>
 </div></nav>
 
@@ -153,6 +162,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
     <div class="btns">
       <a class="btn main" href="https://github.com/derpuderbot/PuderBot/releases/latest">⬇ Für Windows laden</a>
       <a class="btn" href="#funktionen">Funktionen ansehen</a>
+      <a class="btn" href="https://discord.gg/7yaEkRby6D" target="_blank" rel="noopener">💬 Discord</a>
     </div>
     <div class="facts">
       <div><strong data-count="4">4</strong><small>Emote-Quellen</small></div>
@@ -162,6 +172,18 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
   </div>
   <div class="mascot"><i></i><img src="img/logo.webp" alt="PuderBot-Maskottchen: Bär mit Kopfhörern"></div>
 </header>
+
+<section id="projekt"><div class="wrap">
+  <h2 class="reveal">Die Idee dahinter</h2>
+  <p class="reveal">Viele Twitch-Bots laufen auf fremden Internetseiten. Man legt dort ein Konto an, und Befehle, Texte und Statistiken liegen auf deren Servern. PuderBot macht es anders: <strong>ein Programm, das auf deinem eigenen PC läuft.</strong></p>
+  <div class="grid idea">
+    <article class="card reveal"><div class="icon">🔒</div><h3>Deine Daten bleiben bei dir</h3><p>Einstellungen, Befehle und Statistiken liegen auf deinem PC. Du brauchst kein PuderBot-Konto, nur mit Twitch selbst verbindest du den Bot einmal.</p></article>
+    <article class="card reveal"><div class="icon">🧪</div><h3>Noch in der Testphase</h3><p>PuderBot ist nutzbar, aber noch nicht fertig. Einiges wird noch getestet, und es kann mal etwas haken. Jede Rückmeldung hilft.</p></article>
+    <article class="card reveal"><div class="icon">🚀</div><h3>Da kommt noch viel mehr</h3><p>Was du jetzt siehst, ist erst der Anfang. Was schon in Arbeit ist, steht unter <a href="#demnaechst">Demnächst</a>.</p></article>
+    <article class="card reveal"><div class="icon">💬</div><h3>Deine Wünsche zählen</h3><p>Dir fehlt etwas, oder etwas ist umständlich? Schreib es auf dem <a href="https://discord.gg/7yaEkRby6D" target="_blank" rel="noopener">Discord</a>. Umgesetzt wird, was möglich ist und gut passt.</p></article>
+  </div>
+  <p class="reveal goal"><strong>Das Ziel:</strong> ein Bot, der übersichtlich ist, sich einfach bedienen lässt und sich an deinen Stream anpasst. Daran wird Schritt für Schritt gefeilt, vom Aufbau bis zu den kleinen Details.</p>
+</div></section>
 
 <section id="funktionen"><div class="wrap">
   <h2 class="reveal">Was er kann</h2>
@@ -289,6 +311,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
   <div class="btns reveal" style="margin-top:28px;justify-content:center"><a class="btn main" href="https://github.com/derpuderbot/PuderBot/releases/latest">⬇ Jetzt herunterladen</a></div>
 </div></section>
 
+<section id="discord"><div class="wrap">
+  <div class="community reveal">
+    <div><h2>Komm auf den Discord</h2>
+      <p>Du hast eine Frage, einen Fehler gefunden oder einen Wunsch für PuderBot? Schreib es auf dem Discord-Server.</p></div>
+    <a class="btn main" href="https://discord.gg/7yaEkRby6D" target="_blank" rel="noopener">💬 Discord beitreten</a>
+  </div>
+</div></section>
+
 <section id="changelog"><div class="wrap">
   <h2 class="reveal">Changelog</h2>
   <p class="reveal">Tippe auf eine Version, um Einzelheiten zu sehen.</p>
@@ -374,7 +404,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);f
 </div></section>
 
 <footer><div class="wrap">
-  <p>PuderBot · <a href="https://github.com/derpuderbot/PuderBot/releases/latest">Download auf GitHub</a></p>
+  <p>PuderBot · <a href="https://github.com/derpuderbot/PuderBot/releases/latest">Download auf GitHub</a> · <a href="https://discord.gg/7yaEkRby6D" target="_blank" rel="noopener">Discord</a></p>
   <p>Kein offizielles Produkt von Twitch, Spotify, BetterTTV, 7TV oder FrankerFaceZ. Diese Seite setzt keine Cookies und lädt nichts von fremden Servern.</p>
 </div></footer>
 
